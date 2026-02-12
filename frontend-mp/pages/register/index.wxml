@@ -1,0 +1,54 @@
+<!-- 注册完善资料页 -->
+<view class="container {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
+  <view class="title">{{t.title}}</view>
+
+  <!-- 步骤1: 选择性别 -->
+  <view class="step-content" wx:if="{{step === 1}}">
+    <view class="step-title">{{t.selectGender}}</view>
+    
+    <view class="gender-options">
+      <view 
+        class="gender-item {{gender === 'male' ? 'selected' : ''}}"
+        data-gender="male"
+        bindtap="selectGender"
+      >
+        <view class="gender-icon male">♂</view>
+        <text>{{t.male}}</text>
+      </view>
+      
+      <view 
+        class="gender-item {{gender === 'female' ? 'selected' : ''}}"
+        data-gender="female"
+        bindtap="selectGender"
+      >
+        <view class="gender-icon female">♀</view>
+        <text>{{t.female}}</text>
+      </view>
+    </view>
+
+    <button class="btn btn-primary" bindtap="nextStep">{{t.next}}</button>
+  </view>
+
+  <!-- 步骤2: 填写昵称 -->
+  <view class="step-content" wx:if="{{step === 2}}">
+    <view class="step-title">{{t.nickname}}</view>
+    
+    <view class="input-group">
+      <input 
+        type="text"
+        maxlength="20"
+        placeholder="{{t.nicknamePlaceholder}}"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+      />
+    </view>
+
+    <button 
+      class="btn btn-primary" 
+      loading="{{loading}}"
+      bindtap="complete"
+    >
+      {{t.complete}}
+    </button>
+  </view>
+</view>

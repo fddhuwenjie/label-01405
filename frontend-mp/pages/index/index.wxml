@@ -1,0 +1,6 @@
+<!-- 启动页 -->
+<view class="container">
+  <view class="loading">
+    <text>加载中...</text>
+  </view>
+</view>

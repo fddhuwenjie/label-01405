@@ -1,0 +1,23 @@
+<!-- 我喜欢的列表 -->
+<view class="page {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
+  <view class="user-list" wx:if="{{users.length > 0}}">
+    <view class="user-item" wx:for="{{users}}" wx:key="id">
+      <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+      <view class="info">
+        <text class="name">{{item.nickname}}</text>
+        <text class="meta">{{item.profiles.birth_year ? (2026 - item.profiles.birth_year) + t.age : ''}} · {{item.profiles.city}}</text>
+      </view>
+      <view class="chat-btn" wx:if="{{item.isMatched}}" bindtap="goChat" data-user="{{item}}">{{t.chat}}</view>
+      <view class="wait-btn" wx:else>{{t.waiting}}</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && users.length === 0}}">
+    <text class="empty-icon">❤️</text>
+    <text class="empty-text">{{t.empty}}</text>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>{{t.loading}}</text>
+  </view>
+</view>

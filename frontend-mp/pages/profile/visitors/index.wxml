@@ -1,0 +1,31 @@
+<!-- 访客列表 -->
+<view class="page {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
+  <!-- VIP 提示栏 -->
+  <view class="vip-tip-bar" wx:if="{{!isVip && users.length > 0}}" bindtap="goVip">
+    <text class="vip-tip-text">👑 {{t.vipTip}}</text>
+    <text class="vip-tip-btn">{{t.upgradeVip}} ›</text>
+  </view>
+
+  <view class="user-list" wx:if="{{users.length > 0}}">
+    <view class="user-item {{item.isBlurred ? 'blurred' : ''}}" wx:for="{{users}}" wx:key="id" bindtap="viewUser" data-user="{{item}}">
+      <image class="avatar {{item.isBlurred ? 'avatar-blur' : ''}}" src="{{item.avatar}}" mode="aspectFill" />
+      <view class="info">
+        <text class="name">{{item.nickname}}</text>
+        <text class="meta">{{item.profiles.birth_year ? (item.profiles.birth_year) : ''}} · {{item.profiles.city}}</text>
+      </view>
+      <view class="right-area">
+        <text class="visit-time">{{item.visitTime}}</text>
+        <text class="lock-icon" wx:if="{{item.isBlurred}}">🔒</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && users.length === 0}}">
+    <text class="empty-icon">👀</text>
+    <text class="empty-text">{{t.empty}}</text>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>{{t.loading}}</text>
+  </view>
+</view>

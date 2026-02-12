@@ -1,0 +1,68 @@
+<!-- 会员中心页 -->
+<view class="container {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
+  <!-- 会员状态卡片 -->
+  <view class="status-card {{isVip ? 'vip' : ''}}">
+    <view class="status-icon">👑</view>
+    <view class="status-info">
+      <text class="status-label">{{t.currentLevel}}</text>
+      <text class="status-value">{{isVip ? t.vip : t.free}}</text>
+      <text class="expires" wx:if="{{isVip && expiresAt}}">
+        {{isRTL ? 'ۋاقتى:' : '到期时间:'}} {{expiresAt}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 会员特权 -->
+  <view class="benefits-section">
+    <view class="section-title">{{t.benefits}}</view>
+    <view class="benefits-list">
+      <view class="benefit-item" wx:for="{{benefits}}" wx:key="icon">
+        <view class="benefit-icon">{{item.icon}}</view>
+        <view class="benefit-content">
+          <text class="benefit-title">{{item.text}}</text>
+          <text class="benefit-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 套餐选择 -->
+  <view class="plans-section">
+    <view class="section-title">{{isRTL ? 'يۈرۈشلۈك تاللاش' : '选择套餐'}}</view>
+    <view class="plans-grid">
+      <view 
+        class="plan-item {{selectedPlan === item.id ? 'selected' : ''}}"
+        wx:for="{{plans}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="selectPlan"
+      >
+        <view class="plan-tag" wx:if="{{item.id === 'yearly'}}">{{isRTL ? 'ئەڭ ئەرزان' : '最划算'}}</view>
+        <view class="plan-name">
+          {{item.id === 'monthly' ? t.monthly : item.id === 'quarterly' ? t.quarterly : t.yearly}}
+        </view>
+        <view class="plan-price">
+          <text class="currency">¥</text>
+          <text class="amount">{{item.price}}</text>
+        </view>
+        <view class="plan-days">{{item.days}}{{isRTL ? ' كۈن' : '天'}}</view>
+        <view class="plan-avg" wx:if="{{item.id !== 'monthly'}}">
+          ≈¥{{item.id === 'quarterly' ? '1.87' : '1.36'}}/{{isRTL ? 'كۈن' : '天'}}
+        </view>
+        <view class="check-icon" wx:if="{{selectedPlan === item.id}}">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开通/续费按钮 -->
+  <view class="subscribe-area">
+    <button 
+      class="btn btn-primary subscribe-btn"
+      loading="{{loading}}"
+      bindtap="subscribe"
+    >
+      {{loading ? (isRTL ? 'ساقلاڭ...' : '处理中...') : (isVip ? t.renew : t.subscribe)}}
+    </button>
+    <text class="subscribe-tip">{{isRTL ? 'ئاپتوماتىك ئۇزارتىلمايدۇ' : '开通后不自动续费'}}</text>
+  </view>
+</view>

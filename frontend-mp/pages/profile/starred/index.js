@@ -1,0 +1,89 @@
+/**
+ * 标星收藏列表
+ */
+const app = getApp();
+const api = require('../../../utils/api');
+
+Page({
+  data: {
+    users: [],
+    loading: false,
+    isRTL: false,
+    t: {}
+  },
+
+  onLoad() {
+    this.initLanguage();
+    this.loadData();
+  },
+
+  initLanguage() {
+    const lang = app.globalData.language || wx.getStorageSync('language') || 'zh';
+    const isRTL = lang === 'ug';
+    
+    this.setData({
+      isRTL: isRTL,
+      t: {
+        title: isRTL ? 'يۇلتۇز قويغانلار' : '标星收藏',
+        chat: isRTL ? 'پاراڭ' : '聊天',
+        empty: isRTL ? 'ساقلانغان كىشى يوق' : '还没有收藏的人',
+        loading: isRTL ? 'يۈكلىنىۋاتىدۇ...' : '加载中...',
+        age: isRTL ? ' ياش' : '岁',
+        confirm: isRTL ? 'جەزملەش' : '提示',
+        cancelStar: isRTL ? 'نىڭ يۇلتۇزىنى ئۆچۈرەمسىز؟' : '吗？',
+        cancelStarPrefix: isRTL ? '' : '确定取消收藏 ',
+        canceled: isRTL ? 'ئۆچۈرۈلدى' : '已取消收藏'
+      }
+    });
+
+    wx.setNavigationBarTitle({ title: this.data.t.title });
+    wx.setNavigationBarColor({
+      frontColor: '#ffffff',
+      backgroundColor: isRTL ? '#3498db' : '#e74c3c'
+    });
+  },
+
+  async loadData() {
+    this.setData({ loading: true });
+    try {
+      const res = await api.match.getStarredList();
+      this.setData({ users: res.data?.list || [] });
+    } catch (err) {
+      // 模拟数据
+      this.setData({
+        users: [
+          { id: '103', nickname: '小红', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop&crop=face', profiles: { birth_year: 1999, city: '上海' } }
+        ]
+      });
+    } finally {
+      this.setData({ loading: false });
+    }
+  },
+
+  viewUser(e) {
+    const user = e.currentTarget.dataset.user;
+    wx.navigateTo({
+      url: `/pages/chat/detail/index?matchId=${user.id}&nickname=${encodeURIComponent(user.nickname)}&avatar=${encodeURIComponent(user.avatar)}`
+    });
+  },
+
+  removeStar(e) {
+    const user = e.currentTarget.dataset.user;
+    const t = this.data.t;
+    const content = this.data.isRTL 
+      ? `${user.nickname} ${t.cancelStar}`
+      : `${t.cancelStarPrefix}${user.nickname} ${t.cancelStar}`;
+    
+    wx.showModal({
+      title: t.confirm,
+      content: content,
+      success: (res) => {
+        if (res.confirm) {
+          const users = this.data.users.filter(u => u.id !== user.id);
+          this.setData({ users });
+          wx.showToast({ title: t.canceled, icon: 'success' });
+        }
+      }
+    });
+  }
+});

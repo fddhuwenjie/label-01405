@@ -1,0 +1,252 @@
+/* 首页样式 - 现代设计 */
+.page {
+  min-height: 100vh;
+  background: #FAFAFA;
+}
+
+/* RTL 支持 */
+.page.rtl {
+  direction: rtl;
+}
+
+/* 标签栏 */
+.tab-bar {
+  display: flex;
+  background: #fff;
+  padding: 0 48rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  align-items: center;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28rpx 0;
+  position: relative;
+}
+
+/* 语言切换按钮 */
+.lang-switch-btn {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  background: #f5f5f5;
+  border-radius: 24rpx;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.rtl .lang-switch-btn {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.lang-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.rtl .lang-icon {
+  margin-right: 0;
+  margin-left: 8rpx;
+}
+
+.lang-label {
+  font-size: 24rpx;
+  color: #666;
+  white-space: nowrap;
+}
+
+.tab-text {
+  font-size: 30rpx;
+  color: #999;
+  transition: all 0.3s;
+}
+
+.tab-item.active .tab-text {
+  color: #222;
+  font-weight: 600;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  width: 40rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, #FF5A5F, #FF8A8F);
+  border-radius: 3rpx;
+}
+
+.theme-ug .tab-indicator {
+  background: linear-gradient(90deg, #3498db, #5dade2);
+}
+
+/* 用户滚动区 */
+.user-scroll {
+  height: calc(100vh - 84rpx);
+}
+
+/* 用户网格 */
+.user-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 16rpx 12rpx;
+}
+
+/* 用户卡片 */
+.user-card {
+  width: calc(50% - 16rpx);
+  margin: 8rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+}
+
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 130%;
+}
+
+.card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FFE5E5, #FFF0F0);
+}
+
+.theme-ug .card-img {
+  background: linear-gradient(135deg, #E5F1FF, #F0F7FF);
+}
+
+.online-badge {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 20rpx;
+  height: 20rpx;
+  background: #4CD964;
+  border-radius: 50%;
+  border: 3rpx solid #fff;
+  box-shadow: 0 2rpx 8rpx rgba(76,217,100,0.4);
+}
+
+.rtl .online-badge {
+  right: auto;
+  left: 16rpx;
+}
+
+.new-badge {
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  padding: 6rpx 16rpx;
+  background: linear-gradient(135deg, #FF5A5F, #FF8A8F);
+  color: #fff;
+  font-size: 20rpx;
+  border-radius: 16rpx;
+}
+
+.rtl .new-badge {
+  left: auto;
+  right: 16rpx;
+}
+
+.theme-ug .new-badge {
+  background: linear-gradient(135deg, #3498db, #5dade2);
+}
+
+.distance-badge {
+  position: absolute;
+  bottom: 16rpx;
+  left: 16rpx;
+  padding: 6rpx 16rpx;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 20rpx;
+  border-radius: 16rpx;
+}
+
+.rtl .distance-badge {
+  left: auto;
+  right: 16rpx;
+}
+
+.card-content {
+  padding: 20rpx 16rpx;
+}
+
+.card-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.meta-age {
+  font-size: 24rpx;
+  color: #FF5A5F;
+  background: #FFF0F0;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.theme-ug .meta-age {
+  color: #3498db;
+  background: #E5F1FF;
+}
+
+.meta-city {
+  font-size: 24rpx;
+  color: #999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 空状态 */
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 加载状态 */
+.loading-box {
+  display: flex;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999;
+}

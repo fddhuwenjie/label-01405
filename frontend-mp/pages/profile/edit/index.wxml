@@ -1,0 +1,144 @@
+<!-- 编辑资料页 -->
+<view class="container {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
+  <!-- 头像 -->
+  <view class="form-item avatar-item" bindtap="chooseAvatar">
+    <text class="label">{{t.avatar}}</text>
+    <view class="avatar-wrapper">
+      <image 
+        class="avatar" 
+        src="{{userInfo.avatar || '/assets/images/default-avatar.png'}}"
+      ></image>
+      <text class="change-text">{{isRTL ? 'ئۆزگەرتىش' : '更换'}}</text>
+    </view>
+  </view>
+
+  <!-- 昵称 -->
+  <view class="form-item">
+    <text class="label">{{t.nickname}}</text>
+    <input 
+      class="input"
+      value="{{userInfo.nickname}}"
+      data-field="nickname"
+      bindinput="onInput"
+    />
+  </view>
+
+  <!-- 出生年份 -->
+  <view class="form-item">
+    <text class="label">{{t.birthYear}}</text>
+    <input 
+      class="input"
+      type="number"
+      placeholder="{{isRTL ? 'مەسىلەن: 1995' : '例如: 1995'}}"
+      value="{{profile.birth_year}}"
+      data-field="birth_year"
+      data-type="profile"
+      bindinput="onInput"
+    />
+  </view>
+
+  <!-- 身高 -->
+  <view class="form-item">
+    <text class="label">{{t.height}}</text>
+    <input 
+      class="input"
+      type="number"
+      placeholder="cm"
+      value="{{profile.height}}"
+      data-field="height"
+      data-type="profile"
+      bindinput="onInput"
+    />
+  </view>
+
+  <!-- 学历 -->
+  <view class="form-item">
+    <text class="label">{{t.education}}</text>
+    <picker 
+      mode="selector" 
+      range="{{educationOptions}}"
+      value="{{educationIndex}}"
+      data-field="education"
+      bindchange="onPickerChange"
+    >
+      <view class="picker-value">
+        {{profile.education || (isRTL ? 'تاللاڭ' : '请选择')}}
+      </view>
+    </picker>
+  </view>
+
+  <!-- 职业 -->
+  <view class="form-item">
+    <text class="label">{{t.occupation}}</text>
+    <input 
+      class="input"
+      value="{{profile.occupation}}"
+      data-field="occupation"
+      data-type="profile"
+      bindinput="onInput"
+    />
+  </view>
+
+  <!-- 收入 -->
+  <view class="form-item">
+    <text class="label">{{t.income}}</text>
+    <picker 
+      mode="selector" 
+      range="{{incomeOptions}}"
+      value="{{incomeIndex}}"
+      data-field="income"
+      bindchange="onPickerChange"
+    >
+      <view class="picker-value">
+        {{profile.income || (isRTL ? 'تاللاڭ' : '请选择')}}
+      </view>
+    </picker>
+  </view>
+
+  <!-- 城市 -->
+  <view class="form-item">
+    <text class="label">{{t.city}}</text>
+    <input 
+      class="input"
+      value="{{profile.city}}"
+      data-field="city"
+      data-type="profile"
+      bindinput="onInput"
+    />
+  </view>
+
+  <!-- 自我介绍 -->
+  <view class="form-item textarea-item">
+    <text class="label">{{t.introduction}}</text>
+    <textarea 
+      class="textarea"
+      value="{{profile.introduction}}"
+      data-field="introduction"
+      data-type="profile"
+      bindinput="onInput"
+      maxlength="200"
+    ></textarea>
+  </view>
+
+  <!-- 择偶要求 -->
+  <view class="form-item textarea-item">
+    <text class="label">{{t.requirements}}</text>
+    <textarea 
+      class="textarea"
+      value="{{profile.requirements}}"
+      data-field="requirements"
+      data-type="profile"
+      bindinput="onInput"
+      maxlength="200"
+    ></textarea>
+  </view>
+
+  <!-- 保存按钮 -->
+  <button 
+    class="btn btn-primary save-btn"
+    loading="{{loading}}"
+    bindtap="save"
+  >
+    {{t.save}}
+  </button>
+</view>

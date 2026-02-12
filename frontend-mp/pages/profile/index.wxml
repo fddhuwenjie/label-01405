@@ -1,0 +1,68 @@
+<!-- 个人中心页 -->
+<view class="page {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-header">
+      <image class="user-avatar" src="{{userInfo.avatar || ''}}" mode="aspectFill" />
+      <view class="user-info">
+        <text class="user-name">{{userInfo.nickname || t.noNickname}}</text>
+        <view class="user-tags">
+          <text class="tag" wx:if="{{userInfo.profiles.birth_year}}">{{2026 - userInfo.profiles.birth_year}}{{t.age}}</text>
+          <text class="tag" wx:if="{{userInfo.profiles.city}}">{{userInfo.profiles.city}}</text>
+        </view>
+      </view>
+      <view class="edit-btn" bindtap="goEdit">{{t.edit}}</view>
+    </view>
+    
+    <view class="member-bar" bindtap="goMember">
+      <text class="member-icon">👑</text>
+      <text class="member-text">{{userInfo.member_level === 'vip' ? t.vip : t.joinVip}}</text>
+      <text class="member-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 互动数据 -->
+  <view class="stats-card">
+    <view class="stat-item" bindtap="goLikedList">
+      <text class="stat-num">{{likedCount}}</text>
+      <text class="stat-label">{{t.liked}}</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item" bindtap="goStarredList">
+      <text class="stat-num">{{starredCount}}</text>
+      <text class="stat-label">{{t.starred}}</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item" bindtap="goVisitors">
+      <text class="stat-num">{{visitorsCount}}</text>
+      <text class="stat-label">{{t.visitors}}</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-group">
+    <view class="menu-item" bindtap="goLikedList">
+      <text class="menu-icon">❤️</text>
+      <text class="menu-text">{{t.liked}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goStarredList">
+      <text class="menu-icon">⭐</text>
+      <text class="menu-text">{{t.starredList}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goMember">
+      <text class="menu-icon">💎</text>
+      <text class="menu-text">{{t.memberCenter}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goSettings">
+      <text class="menu-icon">⚙️</text>
+      <text class="menu-text">{{t.settings}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="logout">{{t.logout}}</view>
+</view>

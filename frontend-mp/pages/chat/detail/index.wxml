@@ -1,0 +1,16 @@
+<view class="chat-page {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
+  <scroll-view class="chat-scroll" scroll-y scroll-into-view="{{toView}}">
+    <view class="chat-list">
+      <view wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}" class="chat-item {{item.senderId === visitorId ? 'mine' : 'other'}}">
+        <image class="chat-avatar" src="{{item.senderId === visitorId ? myAvatar : partnerAvatar}}" mode="aspectFill" />
+        <view class="chat-bubble">{{item.content}}</view>
+      </view>
+    </view>
+    <view id="bottom"></view>
+  </scroll-view>
+
+  <view class="chat-input-bar">
+    <input class="chat-input" value="{{inputValue}}" bindinput="onInput" bindconfirm="sendMessage" placeholder="{{t.placeholder}}" confirm-type="send" />
+    <view class="chat-send-btn {{inputValue ? 'active' : ''}}" bindtap="sendMessage">{{t.send}}</view>
+  </view>
+</view>

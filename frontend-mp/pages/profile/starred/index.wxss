@@ -1,0 +1,100 @@
+/* 标星列表样式 */
+.page {
+  min-height: 100vh;
+  background: #f5f6f8;
+}
+
+/* RTL 支持 - direction: rtl 自动处理布局 */
+.rtl {
+  direction: rtl;
+}
+
+.rtl text,
+.rtl view {
+  unicode-bidi: plaintext;
+}
+
+.user-list {
+  padding: 24rpx;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  gap: 24rpx;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  display: block;
+  line-height: 1.4;
+}
+
+.meta {
+  font-size: 26rpx;
+  color: #999;
+  line-height: 1.4;
+}
+
+.star-btn {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.chat-btn {
+  padding: 16rpx 32rpx;
+  background: linear-gradient(135deg, #FF5A5F, #FF8A8F);
+  color: #fff;
+  font-size: 26rpx;
+  border-radius: 32rpx;
+  flex-shrink: 0;
+}
+
+.theme-ug .chat-btn {
+  background: linear-gradient(135deg, #3498db, #5dade2);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 0;
+  gap: 24rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  line-height: 1.5;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 48rpx;
+  color: #999;
+}

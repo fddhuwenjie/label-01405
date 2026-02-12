@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+*.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Runtime data
+pids/
+*.pid
+
+# Coverage
+coverage/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backend specific
+backend/node_modules/
+backend/dist/
+backend/.env
+backend/logs/
+backend/uploads/
+
+# Mini Program specific
+frontend-mp/node_modules/
+frontend-mp/miniprogram_npm/
+frontend-mp/project.private.config.json
+
+# Docker
+.docker/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

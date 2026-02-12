@@ -1,0 +1,66 @@
+<!-- 首页 - 发现 -->
+<view class="page {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
+  <!-- 顶部标签栏 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === index ? 'active' : ''}}" 
+      wx:for="{{tabs}}" 
+      wx:key="index"
+      bindtap="switchTab"
+      data-index="{{index}}"
+    >
+      <text class="tab-text">{{item}}</text>
+      <view class="tab-indicator" wx:if="{{activeTab === index}}"></view>
+    </view>
+    
+    <!-- 右上角语言切换按钮 -->
+    <view class="lang-switch-btn" bindtap="switchLanguage">
+      <text class="lang-icon">🌐</text>
+      <text class="lang-label">{{isRTL ? '中文' : 'ئۇيغۇرچە'}}</text>
+    </view>
+  </view>
+
+  <!-- 用户列表 -->
+  <scroll-view 
+    class="user-scroll" 
+    scroll-y 
+    refresher-enabled
+    bindrefresherrefresh="onRefresh"
+    refresher-triggered="{{refreshing}}"
+  >
+    <view class="user-grid">
+      <view 
+        class="user-card" 
+        wx:for="{{users}}" 
+        wx:key="id"
+        bindtap="viewUser"
+        data-user="{{item}}"
+      >
+        <view class="card-img-wrap">
+          <image class="card-img" src="{{item.avatar}}" mode="aspectFill" />
+          <view class="online-badge" wx:if="{{item.isOnline}}"></view>
+          <view class="new-badge" wx:if="{{item.isNew}}">{{isRTL ? 'يېڭى' : '新人'}}</view>
+          <view class="distance-badge" wx:if="{{item.distance}}">{{item.distance}}</view>
+        </view>
+        <view class="card-content">
+          <view class="card-name">{{item.nickname}}</view>
+          <view class="card-meta">
+            <text class="meta-age">{{item.profiles.birth_year ? (2026 - item.profiles.birth_year) + (isRTL ? ' ياش' : '岁') : ''}}</text>
+            <text class="meta-city">{{item.profiles.city}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-box" wx:if="{{!loading && users.length === 0}}">
+      <text class="empty-icon">💕</text>
+      <text class="empty-text">{{isRTL ? 'ئۇچۇر يوق' : '暂无数据'}}</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-box" wx:if="{{loading}}">
+      <text class="loading-text">{{isRTL ? 'يۈكلىنىۋاتىدۇ...' : '加载中...'}}</text>
+    </view>
+  </scroll-view>
+</view>

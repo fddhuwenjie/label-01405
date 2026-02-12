@@ -1,0 +1,85 @@
+<!-- 设置页 -->
+<view class="container {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
+  <!-- 语言设置 -->
+  <view class="section">
+    <view class="section-title">{{t.language}}</view>
+    <view class="lang-options">
+      <view 
+        class="lang-item {{currentLang === 'zh' ? 'selected' : ''}}"
+        data-lang="zh"
+        bindtap="switchLanguage"
+      >
+        <text class="lang-text">中文</text>
+        <view class="radio-box {{currentLang === 'zh' ? 'checked' : ''}}">
+          <text class="radio-dot" wx:if="{{currentLang === 'zh'}}"></text>
+        </view>
+      </view>
+      <view 
+        class="lang-item {{currentLang === 'ug' ? 'selected' : ''}}"
+        data-lang="ug"
+        bindtap="switchLanguage"
+      >
+        <text class="lang-text">ئۇيغۇرچە</text>
+        <view class="radio-box {{currentLang === 'ug' ? 'checked' : ''}}">
+          <text class="radio-dot" wx:if="{{currentLang === 'ug'}}"></text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 隐私设置 -->
+  <view class="section">
+    <view class="section-title">{{t.privacy}}</view>
+    <view class="privacy-options">
+      <view class="privacy-item">
+        <text>{{isRTL ? 'ئاكتىپلىق ھالىتىنى كۆرسىتىش' : '显示在线状态'}}</text>
+        <switch checked="{{privacySettings.showOnline}}" color="{{isRTL ? '#3498db' : '#e74c3c'}}" bindchange="onPrivacyChange" data-key="showOnline" />
+      </view>
+      <view class="privacy-item">
+        <text>{{isRTL ? 'مەسافىنى كۆرسىتىش' : '显示距离'}}</text>
+        <switch checked="{{privacySettings.showDistance}}" color="{{isRTL ? '#3498db' : '#e74c3c'}}" bindchange="onPrivacyChange" data-key="showDistance" />
+      </view>
+      <view class="privacy-item">
+        <text>{{isRTL ? 'زىيارەتچىلەرنى كۆرسىتىش' : '显示访客'}}</text>
+        <switch checked="{{privacySettings.showVisitors}}" color="{{isRTL ? '#3498db' : '#e74c3c'}}" bindchange="onPrivacyChange" data-key="showVisitors" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 匹配设置 -->
+  <view class="section">
+    <view class="section-title">{{isRTL ? 'ماسلاشتۇرۇش تەڭشىكى' : '匹配设置'}}</view>
+    <view class="privacy-options">
+      <view class="privacy-item">
+        <view class="item-info">
+          <text>{{isRTL ? 'تىل ھالقىغان ماسلاشتۇرۇش' : '跨语言匹配'}}</text>
+          <text class="item-desc">{{isRTL ? 'باشقا تىلدىكى ئىشلەتكۈچىلەرنى ماسلاشتۇرۇش' : '匹配不同语言的用户'}}</text>
+        </view>
+        <switch checked="{{crossLanguageMatch}}" color="{{isRTL ? '#3498db' : '#e74c3c'}}" bindchange="onCrossLanguageChange" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 其他设置 -->
+  <view class="section">
+    <view class="menu-item" bindtap="openNotification">
+      <text>{{t.notification}}</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="openAbout">
+      <text>{{t.about}}</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="openFeedback">
+      <text>{{t.feedback}}</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 清除缓存 -->
+  <view class="section">
+    <view class="menu-item danger" bindtap="clearCache">
+      <text>{{t.clearCache}}</text>
+    </view>
+  </view>
+</view>

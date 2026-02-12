@@ -1,0 +1,89 @@
+<!-- 匹配页 - 卡片滑动 -->
+<view class="page {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
+  <!-- 剩余次数显示 -->
+  <view class="remaining-bar" wx:if="{{currentUser}}">
+    <text class="remaining-text" wx:if="{{isVip}}">VIP {{t.unlimited}}</text>
+    <text class="remaining-text" wx:else>{{t.remaining}}: {{remaining}}/{{dailyLimit}}{{t.times}}</text>
+    <view class="vip-btn" bindtap="goVip" wx:if="{{!isVip}}">
+      <text>👑 VIP</text>
+    </view>
+  </view>
+
+  <!-- 卡片区域 -->
+  <view class="card-area" wx:if="{{currentUser}}">
+    <view 
+      class="swipe-card"
+      style="{{cardStyle}}"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+    >
+      <image class="card-photo" src="{{currentUser.avatar}}" mode="aspectFill" />
+      
+      <!-- 滑动标签 -->
+      <view class="swipe-tag like {{moveX > 60 ? 'show' : ''}}">LIKE</view>
+      <view class="swipe-tag nope {{moveX < -60 ? 'show' : ''}}">NOPE</view>
+      
+      <!-- 用户信息 -->
+      <view class="card-info">
+        <view class="info-main">
+          <text class="info-name">{{currentUser.nickname}}</text>
+          <text class="info-age">{{currentUser.profiles.birth_year ? (2026 - currentUser.profiles.birth_year) : ''}}</text>
+        </view>
+        <view class="info-location">📍 {{currentUser.profiles.city}}</view>
+        <view class="info-bio">{{currentUser.profiles.introduction}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-area" wx:if="{{!loading && !currentUser}}">
+    <text class="empty-emoji">{{isVip ? '🔍' : '💫'}}</text>
+    <text class="empty-title">{{isVip ? t.emptyTitleVip : t.emptyTitle}}</text>
+    <text class="empty-desc">{{isVip ? t.emptyDescVip : t.emptyDesc}}</text>
+    <view class="empty-btn" bindtap="reload">{{t.refresh}}</view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-area" wx:if="{{currentUser}}">
+    <view class="action-btn btn-nope" bindtap="onNope">
+      <text class="btn-icon">✕</text>
+    </view>
+    <view class="action-btn btn-super" bindtap="onSuper">
+      <text class="btn-icon">⭐</text>
+    </view>
+    <view class="action-btn btn-like" bindtap="onLike">
+      <text class="btn-icon">❤</text>
+    </view>
+  </view>
+
+  <!-- 匹配成功弹窗 -->
+  <view class="match-modal" wx:if="{{showMatch}}" bindtap="closeMatch">
+    <view class="modal-box" catchtap="">
+      <text class="modal-title">🎉 {{t.matchSuccess}}</text>
+      <text class="modal-desc">{{isRTL ? matchedUser.nickname + ' بىلەن ' + t.matchDesc : '你和 ' + matchedUser.nickname + ' ' + t.matchDesc}}</text>
+      <view class="modal-avatars">
+        <image class="modal-avatar" src="{{myAvatar}}" mode="aspectFill" />
+        <text class="modal-heart">💕</text>
+        <image class="modal-avatar" src="{{matchedUser.avatar}}" mode="aspectFill" />
+      </view>
+      <view class="modal-actions">
+        <view class="modal-btn primary" bindtap="sendHello">👋 {{t.sayHi}}</view>
+        <view class="modal-btn" bindtap="goChat">{{t.sendMsg}}</view>
+        <view class="modal-btn" bindtap="closeMatch">{{t.continue}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- VIP 提示弹窗 -->
+  <view class="match-modal" wx:if="{{showVipTip}}" bindtap="closeVipTip">
+    <view class="modal-box" catchtap="">
+      <text class="modal-title">😢 {{t.noRemaining}}</text>
+      <text class="modal-desc">{{t.upgradeVip}}</text>
+      <view class="modal-actions">
+        <view class="modal-btn primary" bindtap="goVip">👑 {{t.upgradeVip}}</view>
+        <view class="modal-btn" bindtap="closeVipTip">{{isRTL ? 'بىكار' : '取消'}}</view>
+      </view>
+    </view>
+  </view>
+</view>

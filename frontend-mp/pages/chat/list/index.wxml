@@ -1,0 +1,40 @@
+<!-- 消息列表页 -->
+<view class="page {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
+  <!-- 会话列表 -->
+  <scroll-view class="chat-list" scroll-y wx:if="{{conversations.length > 0}}">
+    <view 
+      class="chat-item"
+      wx:for="{{conversations}}"
+      wx:key="id"
+      bindtap="enterChat"
+      data-item="{{item}}"
+    >
+      <view class="avatar-wrap">
+        <image class="avatar" src="{{item.user.avatar}}" mode="aspectFill" />
+        <view class="unread-badge" wx:if="{{item.unreadCount > 0}}">
+          {{item.unreadCount > 99 ? '99+' : item.unreadCount}}
+        </view>
+      </view>
+      
+      <view class="chat-info">
+        <view class="info-row">
+          <text class="nickname">{{item.user.nickname}}</text>
+          <text class="time">{{item.timeText}}</text>
+        </view>
+        <view class="last-msg">{{item.lastMessage}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && conversations.length === 0}}">
+    <text class="empty-icon">💬</text>
+    <text class="empty-title">{{t.empty}}</text>
+    <text class="empty-desc">{{t.emptyDesc}}</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>{{t.loading}}</text>
+  </view>
+</view>

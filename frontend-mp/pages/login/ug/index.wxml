@@ -1,0 +1,78 @@
+<!-- 维吾尔语登录页 -->
+<view class="page rtl">
+  <!-- 顶部 Logo -->
+  <view class="header">
+    <view class="logo-wrap">
+      <text class="logo-icon">💕</text>
+    </view>
+    <text class="app-title">مۇھەببەت چېشمىسى</text>
+    <text class="app-slogan">توغرا ئادەمگە يولۇقۇش</text>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="form-area">
+    <view class="input-box">
+      <text class="input-icon">📱</text>
+      <input 
+        class="input-field rtl-input"
+        type="number" 
+        maxlength="11"
+        placeholder="تېلېفون نومۇرىڭىزنى كىرگۈزۈڭ"
+        placeholder-class="rtl-placeholder"
+        value="{{phone}}"
+        bindinput="onPhoneInput"
+      />
+    </view>
+
+    <view class="input-box">
+      <text class="input-icon">🔐</text>
+      <input 
+        class="input-field rtl-input"
+        type="number" 
+        maxlength="6"
+        placeholder="دەلىللەش كودىنى كىرگۈزۈڭ"
+        placeholder-class="rtl-placeholder"
+        value="{{code}}"
+        bindinput="onCodeInput"
+      />
+      <view 
+        class="code-btn {{countdown > 0 ? 'disabled' : ''}}"
+        bindtap="sendCode"
+      >{{countdown > 0 ? countdown + 's' : 'كود ئېلىش'}}</view>
+    </view>
+
+    <button class="login-btn" bindtap="loginByPhone" disabled="{{loading}}">
+      {{loading ? 'كىرىۋاتىدۇ...' : 'كىرىش'}}
+    </button>
+
+    <!-- 微信登录 -->
+    <view class="divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">ياكى</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <button class="wechat-btn" bindtap="loginByWechat" disabled="{{wechatLoading}}">
+      <text class="wechat-icon">💬</text>
+      <text>{{wechatLoading ? 'كىرىۋاتىدۇ...' : 'WeChat بىلەن كىرىش'}}</text>
+    </button>
+
+    <view class="agreement-area">
+      <view class="check-box {{isAgreed ? 'checked' : ''}}" bindtap="toggleAgreement">
+        <text class="check-icon" wx:if="{{isAgreed}}">✓</text>
+      </view>
+      <view class="agreement-content">
+        <text class="agreement-text">كىرىش ئارقىلىق </text>
+        <text class="link" catchtap="viewUserAgreement">《ئىشلەتكۈچى كېلىشىمى》</text>
+        <text class="agreement-text"> ۋە </text>
+        <text class="link" catchtap="viewPrivacyPolicy">《شەخسىيەت سىياسىتى》</text>
+        <text class="agreement-text"> گە قوشۇلىسىز</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部语言切换 -->
+  <view class="footer">
+    <view class="lang-btn" bindtap="switchToZh">中文</view>
+  </view>
+</view>
