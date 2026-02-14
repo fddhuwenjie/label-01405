@@ -28,10 +28,10 @@
       <view class="card-info">
         <view class="info-main">
           <text class="info-name">{{currentUser.nickname}}</text>
-          <text class="info-age">{{currentUser.profiles.birth_year ? (2026 - currentUser.profiles.birth_year) : ''}}</text>
+          <text class="info-age" wx:if="{{currentUser.profiles.birth_year}}">{{2026 - currentUser.profiles.birth_year}}{{t.age}}</text>
         </view>
-        <view class="info-location">📍 {{currentUser.profiles.city}}</view>
-        <view class="info-bio">{{currentUser.profiles.introduction}}</view>
+        <view class="info-location" wx:if="{{currentUser.profiles.city}}">📍 {{currentUser.profiles.city}}</view>
+        <view class="info-bio" wx:if="{{currentUser.profiles.introduction}}">{{currentUser.profiles.introduction}}</view>
       </view>
     </view>
   </view>

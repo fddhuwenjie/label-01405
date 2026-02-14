@@ -1,6 +1,15 @@
 <!-- 注册完善资料页 -->
 <view class="container {{isRTL ? 'rtl theme-ug' : 'ltr theme-zh'}}">
   <view class="title">{{t.title}}</view>
+  
+  <!-- 步骤指示器 -->
+  <view class="step-indicator">
+    <view class="step-dot {{step >= 1 ? 'active' : ''}}">1</view>
+    <view class="step-line {{step >= 2 ? 'active' : ''}}"></view>
+    <view class="step-dot {{step >= 2 ? 'active' : ''}}">2</view>
+    <view class="step-line {{step >= 3 ? 'active' : ''}}"></view>
+    <view class="step-dot {{step >= 3 ? 'active' : ''}}">3</view>
+  </view>
 
   <!-- 步骤1: 选择性别 -->
   <view class="step-content" wx:if="{{step === 1}}">
@@ -43,12 +52,55 @@
       />
     </view>
 
-    <button 
-      class="btn btn-primary" 
-      loading="{{loading}}"
-      bindtap="complete"
-    >
-      {{t.complete}}
-    </button>
+    <button class="btn btn-primary" bindtap="nextToBasicInfo">{{t.next}}</button>
+  </view>
+
+  <!-- 步骤3: 填写基础资料 -->
+  <view class="step-content" wx:if="{{step === 3}}">
+    <view class="step-title">{{t.basicInfo}}</view>
+    
+    <!-- 出生年份 -->
+    <view class="form-item">
+      <text class="form-label">{{t.birthYear}}</text>
+      <picker mode="selector" range="{{yearOptions}}" value="{{yearIndex}}" bindchange="onYearChange">
+        <view class="picker-value {{birthYear ? '' : 'placeholder'}}">
+          {{birthYear || t.birthYearPlaceholder}}
+        </view>
+      </picker>
+    </view>
+    
+    <!-- 所在城市 -->
+    <view class="form-item">
+      <text class="form-label">{{t.city}}</text>
+      <input 
+        type="text"
+        maxlength="20"
+        placeholder="{{t.cityPlaceholder}}"
+        value="{{city}}"
+        bindinput="onCityInput"
+      />
+    </view>
+    
+    <!-- 自我介绍 -->
+    <view class="form-item">
+      <text class="form-label">{{t.introduction}}</text>
+      <textarea 
+        maxlength="200"
+        placeholder="{{t.introPlaceholder}}"
+        value="{{introduction}}"
+        bindinput="onIntroInput"
+      />
+    </view>
+
+    <view class="btn-group">
+      <button class="btn btn-secondary" bindtap="skipBasicInfo">{{t.skip}}</button>
+      <button 
+        class="btn btn-primary" 
+        loading="{{loading}}"
+        bindtap="complete"
+      >
+        {{t.complete}}
+      </button>
+    </view>
   </view>
 </view>

@@ -133,6 +133,25 @@ Page({
   async subscribe() {
     if (this.data.loading) return;
     
+    // 检查是否选择了套餐
+    if (!this.data.selectedPlan) {
+      wx.showToast({ 
+        title: this.data.isRTL ? 'يۈرۈشلۈك تاللاڭ' : '请选择套餐', 
+        icon: 'none' 
+      });
+      return;
+    }
+    
+    // 检查套餐列表是否加载
+    if (!this.data.plans || this.data.plans.length === 0) {
+      wx.showToast({ 
+        title: this.data.isRTL ? 'يۈرۈشلۈك يۈكلەنمىدى' : '套餐加载失败，请刷新', 
+        icon: 'none' 
+      });
+      this.loadData();
+      return;
+    }
+    
     this.setData({ loading: true });
 
     try {

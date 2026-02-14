@@ -128,15 +128,26 @@ router.post('/login', rateLimit('login', 10, 60000), async (req, res) => {
         phone,
         nickname: `用户${phone.slice(-4)}`,
         avatar: '',
-        gender: null,
+        gender: '',
         language: 'zh',
         status: 'active',
-        member_level: 'free'
+        member_level: 'free',
+        daily_matches: 5
       });
       
-      // 创建用户资料
+      // 创建用户资料（所有字段给默认值）
       await db.insert('user_profiles', {
-        user_id: user.id
+        user_id: user.id,
+        birth_year: 0,
+        height: 0,
+        weight: 0,
+        education: '',
+        occupation: '',
+        income: '',
+        city: '',
+        hometown: '',
+        introduction: '',
+        requirements: ''
       });
       
       logger.info('新用户注册', { userId: user.id, phone });
@@ -235,7 +246,7 @@ router.post('/wechat-login', async (req, res) => {
       isNewUser = true;
       const nickname = wxUserInfo?.nickName || `微信用户${openid.slice(-4)}`;
       const avatar = wxUserInfo?.avatarUrl || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face';
-      const gender = wxUserInfo?.gender === 1 ? 'male' : wxUserInfo?.gender === 2 ? 'female' : null;
+      const gender = wxUserInfo?.gender === 1 ? 'male' : wxUserInfo?.gender === 2 ? 'female' : '';
       
       user = await db.insert('users', {
         wechat_openid: openid,
@@ -248,9 +259,19 @@ router.post('/wechat-login', async (req, res) => {
         daily_matches: 5
       });
       
-      // 创建用户资料
+      // 创建用户资料（所有字段给默认值）
       await db.insert('user_profiles', {
-        user_id: user.id
+        user_id: user.id,
+        birth_year: 0,
+        height: 0,
+        weight: 0,
+        education: '',
+        occupation: '',
+        income: '',
+        city: '',
+        hometown: '',
+        introduction: '',
+        requirements: ''
       });
       
       logger.info('微信新用户注册', { userId: user.id, openid });
