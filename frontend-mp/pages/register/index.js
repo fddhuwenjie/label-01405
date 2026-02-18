@@ -20,7 +20,10 @@ Page({
     t: {},
     // 出生年份选项
     yearOptions: [],
-    yearIndex: -1
+    yearIndex: -1,
+    // 城市选项
+    cityOptions: [],
+    cityIndex: -1
   },
 
   onLoad() {
@@ -33,9 +36,15 @@ Page({
       years.push(String(y));
     }
     
+    // 城市选项
+    const cities = lang === 'ug' 
+      ? ['ئۈرۈمچى', 'بېيجىڭ', 'شاڭخەي', 'گۇاڭجۇ', 'شېنجېن', 'خەنجۇ', 'چېڭدۇ', 'ۋۇخان', 'شىئان', 'قەشقەر', 'خوتەن', 'ئاقسۇ', 'قۇمۇل', 'تۇرپان', 'قورلا', 'ئىلى', 'باشقا']
+      : ['北京', '上海', '广州', '深圳', '杭州', '成都', '武汉', '西安', '南京', '重庆', '天津', '苏州', '乌鲁木齐', '喀什', '和田', '阿克苏', '其他'];
+    
     this.setData({
       isRTL: lang === 'ug',
       yearOptions: years,
+      cityOptions: cities,
       t: {
         title: i18n.t('register.title'),
         selectGender: i18n.t('register.selectGender'),
@@ -50,7 +59,7 @@ Page({
         birthYear: lang === 'ug' ? 'تۇغۇلغان يىل' : '出生年份',
         birthYearPlaceholder: lang === 'ug' ? 'تۇغۇلغان يىلنى تاللاڭ' : '请选择出生年份',
         city: lang === 'ug' ? 'تۇرۇۋاتقان شەھەر' : '所在城市',
-        cityPlaceholder: lang === 'ug' ? 'شەھەرنى كىرگۈزۈڭ' : '请输入所在城市',
+        cityPlaceholder: lang === 'ug' ? 'شەھەرنى تاللاڭ' : '请选择所在城市',
         introduction: lang === 'ug' ? 'ئۆزىنى تونۇشتۇرۇش' : '自我介绍',
         introPlaceholder: lang === 'ug' ? 'ئۆزىڭىزنى قىسقىچە تونۇشتۇرۇڭ' : '简单介绍一下自己',
         skip: lang === 'ug' ? 'ئاتلاش' : '跳过'
@@ -103,9 +112,13 @@ Page({
     });
   },
 
-  // 输入城市
-  onCityInput(e) {
-    this.setData({ city: e.detail.value });
+  // 选择城市
+  onCityChange(e) {
+    const index = e.detail.value;
+    this.setData({
+      cityIndex: index,
+      city: this.data.cityOptions[index]
+    });
   },
 
   // 输入自我介绍

@@ -72,13 +72,11 @@
     <!-- 所在城市 -->
     <view class="form-item">
       <text class="form-label">{{t.city}}</text>
-      <input 
-        type="text"
-        maxlength="20"
-        placeholder="{{t.cityPlaceholder}}"
-        value="{{city}}"
-        bindinput="onCityInput"
-      />
+      <picker mode="selector" range="{{cityOptions}}" value="{{cityIndex}}" bindchange="onCityChange">
+        <view class="picker-value {{city ? '' : 'placeholder'}}">
+          {{city || t.cityPlaceholder}}
+        </view>
+      </picker>
     </view>
     
     <!-- 自我介绍 -->
