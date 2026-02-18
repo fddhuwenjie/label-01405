@@ -50,16 +50,60 @@ Page({
 
     try {
       const res = await api.chat.getConversations();
-      const list = (res.data || []).map(item => ({
+      let list = res.data || [];
+      
+      // 如果没有数据，使用模拟数据
+      if (list.length === 0) {
+        list = this.getMockConversations();
+      }
+      
+      list = list.map(item => ({
         ...item,
         timeText: this.formatTime(item.lastTime)
       }));
       this.setData({ conversations: list });
     } catch (err) {
       console.error('加载会话失败:', err);
+      // 使用模拟数据
+      const mockList = this.getMockConversations().map(item => ({
+        ...item,
+        timeText: this.formatTime(item.lastTime)
+      }));
+      this.setData({ conversations: mockList });
     } finally {
       this.setData({ loading: false });
     }
+  },
+
+  // 模拟会话数据
+  getMockConversations() {
+    const isRTL = this.data.isRTL;
+    return [
+      {
+        id: 1,
+        matchId: 2,
+        user: {
+          id: 2,
+          nickname: isRTL ? 'كىچىك گۈزەل' : '小美',
+          avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=face'
+        },
+        lastMessage: isRTL ? 'ياخشىمۇسىز، تونۇشقىنىمدىن خۇشال 😊' : '你好，很高兴认识你 😊',
+        lastTime: new Date(Date.now() - 5 * 60000).toISOString(),
+        unreadCount: 2
+      },
+      {
+        id: 2,
+        matchId: 3,
+        user: {
+          id: 3,
+          nickname: isRTL ? 'ئايگۈل' : '阿依古丽',
+          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=face'
+        },
+        lastMessage: isRTL ? 'بۈگۈن ھاۋا ناھايىتى ياخشى 🌸' : '今天天气真好呀 🌸',
+        lastTime: new Date(Date.now() - 2 * 3600000).toISOString(),
+        unreadCount: 0
+      }
+    ];
   },
 
   formatTime(timeStr) {

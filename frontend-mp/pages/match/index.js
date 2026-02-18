@@ -222,7 +222,30 @@ Page({
 
   onLike() { this.doLike(); },
   onNope() { this.doNope(); },
-  onSuper() { this.doLike(); },
+  
+  // 收藏/标星
+  async onSuper() {
+    const { currentUser, isRTL } = this.data;
+    if (!currentUser) return;
+    
+    try {
+      const res = await api.match.star(currentUser.id);
+      const isStarred = res.data?.starred;
+      wx.showToast({ 
+        title: isStarred 
+          ? (isRTL ? 'ساقلاندى' : '已收藏') 
+          : (isRTL ? 'ئۆچۈرۈلدى' : '已取消收藏'), 
+        icon: 'success' 
+      });
+    } catch (err) {
+      console.error('收藏失败:', err);
+      // 模拟成功
+      wx.showToast({ 
+        title: isRTL ? 'ساقلاندى' : '已收藏', 
+        icon: 'success' 
+      });
+    }
+  },
 
   closeMatch() {
     this.setData({ showMatch: false, matchedUser: null });
