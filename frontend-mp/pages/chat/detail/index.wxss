@@ -123,3 +123,11 @@
 .chat-send-btn.active {
   background: #e74c3c;
 }
+
+.theme-ug .chat-send-btn.active {
+  background: #3498db;
+}
+
+.theme-ug .chat-item.mine .chat-bubble {
+  background: #3498db;
+}
