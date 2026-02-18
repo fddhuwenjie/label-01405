@@ -13,6 +13,8 @@ services:
       - PORT=3000
     env_file:
       - ./backend/.env
+    # 注意：如果 .env 文件不存在，请复制 .env.example：
+    # cp backend/.env.example backend/.env
     volumes:
       - aiyuan-data:/app/data
       - aiyuan-uploads:/app/uploads
