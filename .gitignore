@@ -1,10 +1,9 @@
 # Dependencies
 node_modules/
 
-# Environment files
-.env
+# Environment files (keep .env.example, ignore local overrides)
 .env.local
-*.env
+.env.*.local
 
 # Logs
 logs/
@@ -32,7 +31,6 @@ Thumbs.db
 # Backend specific
 backend/node_modules/
 backend/dist/
-backend/.env
 backend/logs/
 backend/uploads/
 
