@@ -161,19 +161,27 @@ router.get('/messages/:matchId', authenticate, async (req, res) => {
 /**
  * 发送消息
  * POST /api/chat/send/:matchId
+ * 
+ * 规则：
+ * 1. 收藏的用户可以直接聊天（自动创建会话）
+ * 2. 非会员在对方未回复时限制3条消息
  */
 router.post('/send/:matchId', authenticate, async (req, res) => {
   try {
     const { matchId } = req.params;
     const { content, type = 'text' } = req.body;
+    const targetId = parseInt(matchId);
     
     if (!content || !content.trim()) {
       return errors.badRequest(res, '消息内容不能为空');
     }
     
-    // 检查是否有匹配关系
-    const user1 = Math.min(req.userId, parseInt(matchId));
-    const user2 = Math.max(req.userId, parseInt(matchId));
+    // 检查是否收藏了对方
+    const starred = await db.findOne('stars', { user_id: req.userId, target_user_id: targetId });
+    
+    // 查找或创建会话
+    const user1 = Math.min(req.userId, targetId);
+    const user2 = Math.max(req.userId, targetId);
     
     let conversation;
     if (db.isSupabase) {
@@ -191,8 +199,74 @@ router.post('/send/:matchId', authenticate, async (req, res) => {
       `).get(user1, user2);
     }
     
+    // 如果会话不存在，检查是否可以创建
     if (!conversation) {
-      return errors.badRequest(res, '会话不存在，请先匹配');
+      // 必须收藏了对方才能发起聊天
+      if (!starred) {
+        return errors.badRequest(res, '请先收藏对方才能发起聊天');
+      }
+      
+      // 创建新会话
+      const now = new Date().toISOString();
+      conversation = await db.insert('conversations', {
+        user1_id: user1,
+        user2_id: user2,
+        last_message: '',
+        last_time: now,
+        created_at: now
+      });
+    }
+    
+    // 检查非会员消息限制（对方未回复时限制3条）
+    const user = await db.findOne('users', { id: req.userId });
+    const isVip = user && user.is_vip && new Date(user.vip_expire_at) > new Date();
+    
+    if (!isVip) {
+      // 检查对方是否回复过
+      let partnerReplied = false;
+      let myUnrepliedCount = 0;
+      
+      if (db.isSupabase) {
+        // 检查对方是否有回复
+        const { count: replyCount } = await db.client
+          .from('messages')
+          .select('*', { count: 'exact', head: true })
+          .eq('conversation_id', conversation.id)
+          .eq('sender_id', targetId);
+        partnerReplied = (replyCount || 0) > 0;
+        
+        if (!partnerReplied) {
+          // 统计我发送的未被回复的消息数
+          const { count } = await db.client
+            .from('messages')
+            .select('*', { count: 'exact', head: true })
+            .eq('conversation_id', conversation.id)
+            .eq('sender_id', req.userId);
+          myUnrepliedCount = count || 0;
+        }
+      } else {
+        const { db: sqlite } = require('../db');
+        // 检查对方是否有回复
+        const replyRow = sqlite.prepare(`
+          SELECT COUNT(*) as count FROM messages 
+          WHERE conversation_id = ? AND sender_id = ?
+        `).get(conversation.id, targetId);
+        partnerReplied = (replyRow?.count || 0) > 0;
+        
+        if (!partnerReplied) {
+          // 统计我发送的未被回复的消息数
+          const myRow = sqlite.prepare(`
+            SELECT COUNT(*) as count FROM messages 
+            WHERE conversation_id = ? AND sender_id = ?
+          `).get(conversation.id, req.userId);
+          myUnrepliedCount = myRow?.count || 0;
+        }
+      }
+      
+      // 非会员在对方未回复时限制3条消息
+      if (!partnerReplied && myUnrepliedCount >= 3) {
+        return errors.badRequest(res, '对方未回复，非会员最多发送3条消息，开通会员可无限发送');
+      }
     }
     
     const now = new Date().toISOString();
@@ -215,7 +289,7 @@ router.post('/send/:matchId', authenticate, async (req, res) => {
     });
     
     // 发送模板消息通知（异步，不阻塞响应）
-    const receiver = await db.findOne('users', { id: matchId });
+    const receiver = await db.findOne('users', { id: targetId });
     if (receiver && receiver.wechat_openid) {
       notifyNewMessage(receiver.wechat_openid, req.user, sanitizedContent)
         .catch(err => logger.warn('发送消息通知失败', { error: err.message }));
