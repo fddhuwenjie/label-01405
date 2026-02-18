@@ -50,9 +50,15 @@ Page({
         quarterly: i18n.t('member.quarterly'),
         yearly: i18n.t('member.yearly'),
         subscribe: i18n.t('member.subscribe'),
-        renew: isRTL ? 'ئۇزارتىش' : '续费',
+        renew: i18n.t('common.renew'),
         vip: i18n.t('profile.vip'),
-        free: i18n.t('profile.free')
+        free: i18n.t('profile.free'),
+        selectPlan: i18n.t('member.selectPlan'),
+        bestValue: i18n.t('member.bestValue'),
+        days: i18n.t('common.days'),
+        processing: i18n.t('common.processing'),
+        noAutoRenew: i18n.t('common.noAutoRenew'),
+        expiresAt: isRTL ? 'ۋاقتى:' : '到期时间:'
       },
       benefits: [
         { icon: '💕', text: i18n.t('member.unlimitedMatch'), desc: isRTL ? 'چەكسىز ماسلاشتۇرۇش' : '每日无限次匹配机会' },
@@ -94,7 +100,7 @@ Page({
       });
     } catch (err) {
       console.error('加载数据失败:', err);
-      wx.showToast({ title: '加载失败', icon: 'none' });
+      wx.showToast({ title: i18n.t('member.loadFailed'), icon: 'none' });
     }
   },
 
@@ -135,19 +141,13 @@ Page({
     
     // 检查是否选择了套餐
     if (!this.data.selectedPlan) {
-      wx.showToast({ 
-        title: this.data.isRTL ? 'يۈرۈشلۈك تاللاڭ' : '请选择套餐', 
-        icon: 'none' 
-      });
+      wx.showToast({ title: i18n.t('member.selectPlanTip'), icon: 'none' });
       return;
     }
     
     // 检查套餐列表是否加载
     if (!this.data.plans || this.data.plans.length === 0) {
-      wx.showToast({ 
-        title: this.data.isRTL ? 'يۈرۈشلۈك يۈكلەنمىدى' : '套餐加载失败，请刷新', 
-        icon: 'none' 
-      });
+      wx.showToast({ title: i18n.t('member.planLoadFailed'), icon: 'none' });
       this.loadData();
       return;
     }
@@ -163,18 +163,12 @@ Page({
         wx.requestPayment({
           ...paymentParams,
           success: () => {
-            wx.showToast({ 
-              title: this.data.isRTL ? 'مۇۋەپپەقىيەتلىك' : '开通成功', 
-              icon: 'success' 
-            });
+            wx.showToast({ title: i18n.t('member.paySuccess'), icon: 'success' });
             this.loadMemberStatus();
           },
           fail: (err) => {
             if (err.errMsg !== 'requestPayment:fail cancel') {
-              wx.showToast({ 
-                title: this.data.isRTL ? 'تۆلەش مەغلۇپ بولدى' : '支付失败', 
-                icon: 'none' 
-              });
+              wx.showToast({ title: i18n.t('member.payFailed'), icon: 'none' });
             }
           }
         });
@@ -184,10 +178,7 @@ Page({
       }
     } catch (err) {
       console.error('创建订单失败:', err);
-      wx.showToast({ 
-        title: this.data.isRTL ? 'زاكاز قۇرۇش مەغلۇپ' : '创建订单失败', 
-        icon: 'none' 
-      });
+      wx.showToast({ title: i18n.t('member.orderFailed'), icon: 'none' });
     } finally {
       this.setData({ loading: false });
     }
@@ -199,18 +190,15 @@ Page({
   showMockPayDialog(orderId) {
     const that = this;
     wx.showModal({
-      title: this.data.isRTL ? 'سىناق تۆلەش' : '模拟支付',
-      content: this.data.isRTL ? 'ئاچقۇچىلار مۇھىتىدا سىناق تۆلەش ئىشلىتىلىدۇ' : '开发环境使用模拟支付，点击确定完成支付',
-      confirmText: this.data.isRTL ? 'تۆلەش' : '确定支付',
-      cancelText: this.data.isRTL ? 'بىكار' : '取消',
+      title: i18n.t('member.mockPayTitle'),
+      content: i18n.t('member.mockPayContent'),
+      confirmText: i18n.t('member.mockPayConfirm'),
+      cancelText: i18n.t('common.cancel'),
       success: async function(res) {
         if (res.confirm) {
           try {
             await api.member.mockPay(orderId);
-            wx.showToast({ 
-              title: that.data.isRTL ? 'مۇۋەپپەقىيەتلىك' : '开通成功', 
-              icon: 'success' 
-            });
+            wx.showToast({ title: i18n.t('member.paySuccess'), icon: 'success' });
             that.loadMemberStatus();
             
             // 更新全局用户信息
@@ -219,10 +207,7 @@ Page({
             app.globalData.userInfo = userInfo;
             wx.setStorageSync('userInfo', userInfo);
           } catch (err) {
-            wx.showToast({ 
-              title: that.data.isRTL ? 'تۆلەش مەغلۇپ' : '支付失败', 
-              icon: 'none' 
-            });
+            wx.showToast({ title: i18n.t('member.payFailed'), icon: 'none' });
           }
         }
       }

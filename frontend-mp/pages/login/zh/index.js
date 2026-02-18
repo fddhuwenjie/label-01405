@@ -41,13 +41,13 @@ Page({
     if (countdown > 0) return;
     
     if (!isValidPhone(phone)) {
-      wx.showToast({ title: '请输入正确的手机号', icon: 'none' });
+      wx.showToast({ title: i18n.t('login.invalidPhone'), icon: 'none' });
       return;
     }
 
     try {
       await api.auth.sendCode(phone);
-      wx.showToast({ title: '验证码已发送', icon: 'success' });
+      wx.showToast({ title: i18n.t('login.codeSent'), icon: 'success' });
       
       this.setData({ countdown: 60 });
       const timer = setInterval(() => {
@@ -73,17 +73,17 @@ Page({
     if (loading) return;
     
     if (!isAgreed) {
-      wx.showToast({ title: '请先同意用户协议', icon: 'none' });
+      wx.showToast({ title: i18n.t('login.agreeFirst'), icon: 'none' });
       return;
     }
     
     if (!isValidPhone(phone)) {
-      wx.showToast({ title: '请输入正确的手机号', icon: 'none' });
+      wx.showToast({ title: i18n.t('login.invalidPhone'), icon: 'none' });
       return;
     }
     
     if (!code || code.length !== 6) {
-      wx.showToast({ title: '请输入6位验证码', icon: 'none' });
+      wx.showToast({ title: i18n.t('login.invalidCode'), icon: 'none' });
       return;
     }
 
@@ -112,7 +112,7 @@ Page({
     if (wechatLoading) return;
     
     if (!isAgreed) {
-      wx.showToast({ title: '请先同意用户协议', icon: 'none' });
+      wx.showToast({ title: i18n.t('login.agreeFirst'), icon: 'none' });
       return;
     }
 
@@ -131,7 +131,7 @@ Page({
       await this.realWechatLogin();
     } catch (err) {
       console.error('微信登录失败:', err);
-      wx.showToast({ title: err.message || '登录失败', icon: 'none' });
+      wx.showToast({ title: err.message || i18n.t('login.loginFailed'), icon: 'none' });
     } finally {
       this.setData({ wechatLoading: false });
     }
@@ -147,7 +147,7 @@ Page({
     
     app.setLoginState(res.data.token, res.data.userInfo);
     
-    wx.showToast({ title: '模拟登录成功', icon: 'success' });
+    wx.showToast({ title: i18n.t('login.mockLoginSuccess'), icon: 'success' });
     
     setTimeout(() => {
       if (res.data.isNewUser) {

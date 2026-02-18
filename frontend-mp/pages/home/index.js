@@ -13,7 +13,8 @@ Page({
     users: [],
     loading: false,
     refreshing: false,
-    isRTL: false
+    isRTL: false,
+    t: {}
   },
 
   onLoad() {
@@ -39,7 +40,13 @@ Page({
     
     this.setData({
       isRTL: isRTL,
-      tabs: isRTL ? ['تەۋسىيە', 'يېقىن', 'يېڭى'] : ['推荐', '附近', '新人']
+      tabs: isRTL ? ['تەۋسىيە', 'يېقىن', 'يېڭى'] : ['推荐', '附近', '新人'],
+      t: {
+        newBadge: i18n.t('home.new'),
+        noData: isRTL ? 'ئۇچۇر يوق' : '暂无数据',
+        loading: i18n.t('common.loading'),
+        age: isRTL ? ' ياش' : '岁'
+      }
     });
 
     wx.setNavigationBarTitle({ title: isRTL ? 'بايقاش' : '发现' });

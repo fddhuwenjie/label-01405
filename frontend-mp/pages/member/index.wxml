@@ -7,7 +7,7 @@
       <text class="status-label">{{t.currentLevel}}</text>
       <text class="status-value">{{isVip ? t.vip : t.free}}</text>
       <text class="expires" wx:if="{{isVip && expiresAt}}">
-        {{isRTL ? 'ۋاقتى:' : '到期时间:'}} {{expiresAt}}
+        {{t.expiresAt}} {{expiresAt}}
       </text>
     </view>
   </view>
@@ -28,7 +28,7 @@
 
   <!-- 套餐选择 -->
   <view class="plans-section">
-    <view class="section-title">{{isRTL ? 'يۈرۈشلۈك تاللاش' : '选择套餐'}}</view>
+    <view class="section-title">{{t.selectPlan}}</view>
     <view class="plans-grid">
       <view 
         class="plan-item {{selectedPlan === item.id ? 'selected' : ''}}"
@@ -37,7 +37,7 @@
         data-id="{{item.id}}"
         bindtap="selectPlan"
       >
-        <view class="plan-tag" wx:if="{{item.id === 'yearly'}}">{{isRTL ? 'ئەڭ ئەرزان' : '最划算'}}</view>
+        <view class="plan-tag" wx:if="{{item.id === 'yearly'}}">{{t.bestValue}}</view>
         <view class="plan-name">
           {{item.id === 'monthly' ? t.monthly : item.id === 'quarterly' ? t.quarterly : t.yearly}}
         </view>
@@ -45,9 +45,9 @@
           <text class="currency">¥</text>
           <text class="amount">{{item.price}}</text>
         </view>
-        <view class="plan-days">{{item.days}}{{isRTL ? ' كۈن' : '天'}}</view>
+        <view class="plan-days">{{item.days}}{{t.days}}</view>
         <view class="plan-avg" wx:if="{{item.id !== 'monthly'}}">
-          ≈¥{{item.id === 'quarterly' ? '1.87' : '1.36'}}/{{isRTL ? 'كۈن' : '天'}}
+          ≈¥{{item.id === 'quarterly' ? '1.87' : '1.36'}}/{{t.days}}
         </view>
         <view class="check-icon" wx:if="{{selectedPlan === item.id}}">✓</view>
       </view>
@@ -61,8 +61,8 @@
       loading="{{loading}}"
       bindtap="subscribe"
     >
-      {{loading ? (isRTL ? 'ساقلاڭ...' : '处理中...') : (isVip ? t.renew : t.subscribe)}}
+      {{loading ? t.processing : (isVip ? t.renew : t.subscribe)}}
     </button>
-    <text class="subscribe-tip">{{isRTL ? 'ئاپتوماتىك ئۇزارتىلمايدۇ' : '开通后不自动续费'}}</text>
+    <text class="subscribe-tip">{{t.noAutoRenew}}</text>
   </view>
 </view>

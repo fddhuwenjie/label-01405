@@ -18,7 +18,14 @@ module.exports = {
     agreement: "كىرىش ئارقىلىق تۆۋەندىكىلەرگە قوشۇلىسىز",
     userAgreement: "《ئىشلەتكۈچى كېلىشىمى》",
     privacyPolicy: "《شەخسىيەت سىياسىتى》",
-    and: "ۋە"
+    and: "ۋە",
+    // 提示信息
+    invalidPhone: "توغرا تېلېفون نومۇرى كىرگۈزۈڭ",
+    codeSent: "دەلىللەش كودى ئەۋەتىلدى",
+    agreeFirst: "ئاۋۋال كېلىشىمگە قوشۇلۇڭ",
+    invalidCode: "6 خانىلىق كودنى كىرگۈزۈڭ",
+    loginFailed: "كىرىش مەغلۇپ بولدى",
+    mockLoginSuccess: "سىناق كىرىش مۇۋەپپەقىيەتلىك"
   },
   register: {
     title: "ئۇچۇرنى تولۇقلاش",
@@ -28,7 +35,11 @@ module.exports = {
     nickname: "تەخەللۇس",
     nicknamePlaceholder: "تەخەللۇسىڭىزنى كىرگۈزۈڭ",
     next: "كېيىنكى قەدەم",
-    complete: "تامام"
+    complete: "تامام",
+    selectGenderTip: "جىنسىڭىزنى تاللاڭ",
+    nicknameTooShort: "تەخەللۇس 2 ھەرپتىن كەم بولمىسۇن",
+    success: "مۇۋەپپەقىيەتلىك",
+    failed: "مەغلۇپ بولدى"
   },
   tabbar: {
     home: "باش بەت",
@@ -53,7 +64,8 @@ module.exports = {
     remainingToday: "بۈگۈن قالغان سانى",
     times: "قېتىم",
     unlimited: "چەكسىز",
-    upgradeVip: "VIP گە يۈكسىلىپ چەكسىز ماسلاشتۇرۇڭ"
+    upgradeVip: "VIP گە يۈكسىلىپ چەكسىز ماسلاشتۇرۇڭ",
+    sayHiSent: "سالام ئەۋەتىلدى"
   },
   chat: {
     title: "ئۇچۇرلار",
@@ -88,7 +100,11 @@ module.exports = {
     hometown: "يۇرت",
     introduction: "ئۆزىنى تونۇشتۇرۇش",
     requirements: "ھەمراھ تەلىپى",
-    save: "ساقلاش"
+    save: "ساقلاش",
+    uploadSuccess: "يۈكلەش مۇۋەپپەقىيەتلىك",
+    uploadFailed: "يۈكلەش مەغلۇپ بولدى",
+    saveSuccess: "ساقلاش مۇۋەپپەقىيەتلىك",
+    saveFailed: "ساقلاش مەغلۇپ بولدى"
   },
   member: {
     title: "ئەزالىق مەركىزى",
@@ -100,7 +116,18 @@ module.exports = {
     monthly: "ئايلىق ئەزالىق",
     quarterly: "پەسىللىق ئەزالىق",
     yearly: "يىللىق ئەزالىق",
-    subscribe: "ھازىر ئېچىش"
+    subscribe: "ھازىر ئېچىش",
+    selectPlan: "يۈرۈشلۈك تاللاش",
+    bestValue: "ئەڭ ئەرزان",
+    loadFailed: "يۈكلەش مەغلۇپ بولدى",
+    selectPlanTip: "يۈرۈشلۈك تاللاڭ",
+    planLoadFailed: "يۈرۈشلۈك يۈكلەنمىدى",
+    orderFailed: "زاكاز قۇرۇش مەغلۇپ",
+    paySuccess: "مۇۋەپپەقىيەتلىك",
+    payFailed: "تۆلەش مەغلۇپ بولدى",
+    mockPayTitle: "سىناق تۆلەش",
+    mockPayContent: "ئاچقۇچىلار مۇھىتىدا سىناق تۆلەش ئىشلىتىلىدۇ",
+    mockPayConfirm: "تۆلەش"
   },
   settings: {
     title: "تەڭشەكلەر",
@@ -111,7 +138,9 @@ module.exports = {
     notification: "ئۇقتۇرۇش تەڭشىكى",
     about: "بىز ھەققىدە",
     feedback: "پىكىر ۋە تەكلىپ",
-    clearCache: "غەملەكنى تازىلاش"
+    clearCache: "غەملەكنى تازىلاش",
+    crossLanguageMatch: "باشقا تىللار بىلەن ماسلاشتۇرۇش",
+    crossLanguageMatchDesc: "ئاچسىڭىز باشقا تىلدىكى ئىشلەتكۈچىلەر بىلەن ماسلىشالايسىز"
   },
   common: {
     confirm: "جەزملەش",
@@ -122,7 +151,11 @@ module.exports = {
     retry: "قايتا سىناش",
     years: "ياش",
     cm: "سانتىمېتىر",
-    kg: "كىلوگرام"
+    kg: "كىلوگرام",
+    days: "كۈن",
+    processing: "ساقلاڭ...",
+    renew: "ئۇزارتىش",
+    noAutoRenew: "ئاپتوماتىك ئۇزارتىلمايدۇ"
   },
   education: {
     highSchool: "ئوتتۇرا مەكتەپ",

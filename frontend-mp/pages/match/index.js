@@ -3,6 +3,7 @@
  */
 const app = getApp();
 const api = require('../../utils/api');
+const i18n = require('../../utils/i18n');
 
 Page({
   data: {
@@ -46,6 +47,7 @@ Page({
   initLanguage() {
     const lang = app.globalData.language || wx.getStorageSync('language') || 'zh';
     const isRTL = lang === 'ug';
+    i18n.setLanguage(lang);
     
     this.setData({
       isRTL: isRTL,
@@ -66,7 +68,8 @@ Page({
         times: isRTL ? ' قېتىم' : '次',
         unlimited: isRTL ? 'چەكسىز' : '无限',
         noRemaining: isRTL ? 'بۈگۈنكى سانىڭىز تۈگىدى' : '今日匹配次数已用完',
-        upgradeVip: isRTL ? 'VIP گە يۈكسىلىپ چەكسىز ماسلاشتۇرۇڭ' : '升级VIP享受无限匹配'
+        upgradeVip: isRTL ? 'VIP گە يۈكسىلىپ چەكسىز ماسلاشتۇرۇڭ' : '升级VIP享受无限匹配',
+        sayHiSent: i18n.t('match.sayHiSent')
       }
     });
 
@@ -236,12 +239,12 @@ Page({
 
   // 打招呼
   sendHello() {
-    const { matchedUser } = this.data;
+    const { matchedUser, t } = this.data;
     if (!matchedUser) return;
     
     // 发送打招呼消息
     api.chat.sendMessage(matchedUser.id, '👋 你好，很高兴认识你！').then(() => {
-      wx.showToast({ title: '已发送招呼', icon: 'success' });
+      wx.showToast({ title: t.sayHiSent || i18n.t('match.sayHiSent'), icon: 'success' });
       this.closeMatch();
     }).catch(() => {
       // 即使失败也跳转到聊天

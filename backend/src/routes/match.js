@@ -69,12 +69,16 @@ router.get('/status', authenticate, async (req, res) => {
 /**
  * 获取推荐用户列表
  * GET /api/match/recommendations
- * 支持跨语言匹配开关
+ * 智能匹配：根据年龄、地域、学历、收入等条件推荐
+ * VIP 用户优先展示
  */
 router.get('/recommendations', authenticate, async (req, res) => {
   try {
-    const { page = 1, limit = 10, type = 'recommend' } = req.query;
+    const { page = 1, limit = 10 } = req.query;
     const offset = (parseInt(page) - 1) * parseInt(limit);
+    
+    // 获取当前用户资料
+    const myProfile = await db.findOne('user_profiles', { user_id: req.userId });
     
     // 获取用户的跨语言匹配设置
     const crossLanguageMatch = req.user.cross_language_match !== false;
@@ -91,58 +95,120 @@ router.get('/recommendations', authenticate, async (req, res) => {
     // 获取推荐用户
     let users;
     if (db.isSupabase) {
-      // Supabase 查询
+      // Supabase 查询 - 智能匹配 + VIP 优先
       let query = db.client
         .from('users')
         .select('*, user_profiles(*)')
         .eq('status', 'active')
-        .not('id', 'in', `(${excludeIds.join(',')})`);
+        .neq('gender', req.user.gender || ''); // 推荐异性
+      
+      if (excludeIds.length > 0) {
+        query = query.not('id', 'in', `(${excludeIds.join(',')})`);
+      }
       
       // 如果不开启跨语言匹配，只推荐同语言用户
       if (!crossLanguageMatch) {
         query = query.eq('language', req.user.language);
       }
       
-      query = query.limit(parseInt(limit)).range(offset, offset + parseInt(limit) - 1);
+      // VIP 优先排序，然后按创建时间
+      query = query
+        .order('member_level', { ascending: false }) // VIP 优先
+        .order('created_at', { ascending: false })
+        .range(offset, offset + parseInt(limit) - 1);
       
       const { data, error } = await query;
       if (error) throw error;
       users = data || [];
+      
+      // 格式化 profiles
+      users = users.map(u => ({
+        ...u,
+        profiles: u.user_profiles || {}
+      }));
     } else {
-      // SQLite 查询
+      // SQLite 查询 - 智能匹配 + VIP 优先
       const { db: sqlite } = require('../db');
-      const excludeList = excludeIds.map(() => '?').join(',');
+      
+      // 构建排除列表
+      let excludeClause = '';
+      const params = [];
+      if (excludeIds.length > 0) {
+        excludeClause = `AND u.id NOT IN (${excludeIds.map(() => '?').join(',')})`;
+        params.push(...excludeIds);
+      }
       
       // 构建语言过滤条件
       let languageFilter = '';
-      const params = [...excludeIds];
-      
       if (!crossLanguageMatch) {
         languageFilter = 'AND u.language = ?';
         params.push(req.user.language);
       }
       
+      // 构建性别过滤（推荐异性）
+      let genderFilter = '';
+      if (req.user.gender) {
+        genderFilter = 'AND u.gender != ? AND u.gender != ""';
+        params.push(req.user.gender);
+      }
+      
+      // 智能匹配评分 SQL
+      // 评分规则：
+      // - 同城 +10 分
+      // - 年龄差 5 岁以内 +5 分
+      // - 学历相同 +3 分
+      // - 收入相近 +2 分
+      // - VIP 用户 +100 分（优先展示）
+      const myBirthYear = myProfile?.birth_year || 0;
+      const myCity = myProfile?.city || '';
+      const myEducation = myProfile?.education || '';
+      const myIncome = myProfile?.income || '';
+      
       const sql = `
-        SELECT u.*, p.birth_year, p.height, p.city, p.introduction
+        SELECT u.*, p.birth_year, p.height, p.weight, p.city, p.hometown, 
+               p.introduction, p.education, p.occupation, p.income,
+               (
+                 CASE WHEN u.member_level = 'vip' THEN 100 ELSE 0 END +
+                 CASE WHEN p.city = ? THEN 10 ELSE 0 END +
+                 CASE WHEN p.birth_year > 0 AND ABS(p.birth_year - ?) <= 5 THEN 5 ELSE 0 END +
+                 CASE WHEN p.education = ? AND p.education != '' THEN 3 ELSE 0 END +
+                 CASE WHEN p.income = ? AND p.income != '' THEN 2 ELSE 0 END
+               ) as match_score
         FROM users u
         LEFT JOIN user_profiles p ON u.id = p.user_id
-        WHERE u.status = 'active' AND u.id NOT IN (${excludeList}) ${languageFilter}
-        ORDER BY u.created_at DESC
+        WHERE u.status = 'active' ${excludeClause} ${languageFilter} ${genderFilter}
+        ORDER BY match_score DESC, u.created_at DESC
         LIMIT ? OFFSET ?
       `;
+      
+      // 添加评分参数
+      const scoreParams = [myCity, myBirthYear, myEducation, myIncome];
       params.push(parseInt(limit), offset);
       
-      users = sqlite.prepare(sql).all(...params);
+      users = sqlite.prepare(sql).all(...scoreParams, ...params);
       
       // 格式化数据
       users = users.map(u => ({
-        ...u,
+        id: u.id,
+        phone: u.phone,
+        nickname: u.nickname,
+        avatar: u.avatar,
+        gender: u.gender,
+        language: u.language,
+        status: u.status,
+        member_level: u.member_level,
         profiles: {
           birth_year: u.birth_year,
           height: u.height,
+          weight: u.weight,
           city: u.city,
-          introduction: u.introduction
-        }
+          hometown: u.hometown,
+          introduction: u.introduction,
+          education: u.education,
+          occupation: u.occupation,
+          income: u.income
+        },
+        match_score: u.match_score
       }));
     }
     

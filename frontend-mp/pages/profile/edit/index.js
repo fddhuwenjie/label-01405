@@ -90,7 +90,7 @@ Page({
       success: async (res) => {
         const tempFilePath = res.tempFiles[0].tempFilePath;
         
-        wx.showLoading({ title: '上传中...' });
+        wx.showLoading({ title: i18n.t('common.loading') });
         
         try {
           const uploadRes = await new Promise((resolve, reject) => {
@@ -109,11 +109,11 @@ Page({
           const data = JSON.parse(uploadRes.data);
           if (data.code === 0) {
             this.setData({ 'userInfo.avatar': data.data.url });
-            wx.showToast({ title: '上传成功', icon: 'success' });
+            wx.showToast({ title: i18n.t('profileEdit.uploadSuccess'), icon: 'success' });
           }
         } catch (err) {
           console.error('上传失败:', err);
-          wx.showToast({ title: '上传失败', icon: 'none' });
+          wx.showToast({ title: i18n.t('profileEdit.uploadFailed'), icon: 'none' });
         } finally {
           wx.hideLoading();
         }
@@ -176,7 +176,7 @@ Page({
       });
 
       wx.showToast({ 
-        title: this.data.isRTL ? 'ساقلاندى' : '保存成功', 
+        title: i18n.t('profileEdit.saveSuccess'), 
         icon: 'success' 
       });
 

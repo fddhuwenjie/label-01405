@@ -10,6 +10,7 @@ const { authenticate } = require('../middleware/auth');
 const logger = require('../utils/logger');
 const { success, errors } = require('../utils/response');
 const { sanitize, isValidNickname, isValidBirthYear, isValidHeight } = require('../utils/validator');
+const { notifyNewVisitor } = require('../utils/wechat');
 
 const router = express.Router();
 
@@ -203,26 +204,39 @@ router.post('/avatar', authenticate, upload.single('avatar'), async (req, res) =
 /**
  * 获取其他用户信息
  * GET /api/user/:id
+ * 记录访客并发送通知
  */
 router.get('/:id', authenticate, async (req, res) => {
   try {
-    const { id } = req.params;
+    const targetId = parseInt(req.params.id, 10);
     
-    const user = await db.findOne('users', { id });
+    if (isNaN(targetId)) {
+      return errors.badRequest(res, '无效的用户ID');
+    }
+    
+    const user = await db.findOne('users', { id: targetId });
     if (!user) {
       return errors.notFound(res, '用户不存在');
     }
     
-    const profile = await db.findOne('user_profiles', { user_id: id });
+    const profile = await db.findOne('user_profiles', { user_id: targetId });
     
-    // 记录访客
-    if (id !== req.userId) {
+    // 记录访客（不是自己访问自己）
+    if (targetId !== req.userId) {
       try {
         await db.insert('visitors', {
-          user_id: id,
+          user_id: targetId,
           visitor_id: req.userId,
           visited_at: new Date().toISOString()
         });
+        
+        // 发送访客通知（异步，不阻塞响应）
+        if (user.wechat_openid) {
+          notifyNewVisitor(user.wechat_openid, req.user)
+            .catch(err => logger.warn('发送访客通知失败', { error: err.message }));
+        }
+        
+        logger.info('访客记录', { userId: targetId, visitorId: req.userId });
       } catch (e) {
         // 忽略重复访问错误
       }
@@ -233,6 +247,8 @@ router.get('/:id', authenticate, async (req, res) => {
       nickname: user.nickname,
       avatar: user.avatar,
       gender: user.gender,
+      language: user.language,
+      member_level: user.member_level,
       is_verified: user.is_verified || false,
       profiles: profile || {}
     });

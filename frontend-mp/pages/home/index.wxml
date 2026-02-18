@@ -39,13 +39,13 @@
         <view class="card-img-wrap">
           <image class="card-img" src="{{item.avatar}}" mode="aspectFill" />
           <view class="online-badge" wx:if="{{item.isOnline}}"></view>
-          <view class="new-badge" wx:if="{{item.isNew}}">{{isRTL ? 'يېڭى' : '新人'}}</view>
+          <view class="new-badge" wx:if="{{item.isNew}}">{{t.newBadge}}</view>
           <view class="distance-badge" wx:if="{{item.distance}}">{{item.distance}}</view>
         </view>
         <view class="card-content">
           <view class="card-name">{{item.nickname}}</view>
           <view class="card-meta">
-            <text class="meta-age">{{item.profiles.birth_year ? (2026 - item.profiles.birth_year) + (isRTL ? ' ياش' : '岁') : ''}}</text>
+            <text class="meta-age">{{item.profiles.birth_year ? (2026 - item.profiles.birth_year) + t.age : ''}}</text>
             <text class="meta-city">{{item.profiles.city}}</text>
           </view>
         </view>
@@ -55,12 +55,12 @@
     <!-- 空状态 -->
     <view class="empty-box" wx:if="{{!loading && users.length === 0}}">
       <text class="empty-icon">💕</text>
-      <text class="empty-text">{{isRTL ? 'ئۇچۇر يوق' : '暂无数据'}}</text>
+      <text class="empty-text">{{t.noData}}</text>
     </view>
 
     <!-- 加载状态 -->
     <view class="loading-box" wx:if="{{loading}}">
-      <text class="loading-text">{{isRTL ? 'يۈكلىنىۋاتىدۇ...' : '加载中...'}}</text>
+      <text class="loading-text">{{t.loading}}</text>
     </view>
   </scroll-view>
 </view>
