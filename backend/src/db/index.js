@@ -12,12 +12,12 @@ db.pragma('foreign_keys = ON');
 
 // 初始化数据库表
 function initDatabase() {
-  // 用户表 - 所有字段都不允许 NULL
+  // 用户表 - phone 允许为空（微信登录用户可能没有手机号）
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      phone TEXT UNIQUE DEFAULT '',
-      wechat_openid TEXT DEFAULT '',
+      phone TEXT DEFAULT NULL,
+      wechat_openid TEXT DEFAULT NULL,
       nickname TEXT NOT NULL DEFAULT '',
       avatar TEXT NOT NULL DEFAULT '',
       gender TEXT NOT NULL DEFAULT '',
@@ -32,6 +32,10 @@ function initDatabase() {
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
   `);
+  
+  // 为 phone 和 wechat_openid 创建唯一索引（允许 NULL）
+  db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users(phone) WHERE phone IS NOT NULL AND phone != ''`);
+  db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_users_wechat ON users(wechat_openid) WHERE wechat_openid IS NOT NULL AND wechat_openid != ''`);
 
   // 用户详细资料表 - 所有字段都不允许 NULL
   db.exec(`

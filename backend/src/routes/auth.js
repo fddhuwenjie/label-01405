@@ -249,6 +249,7 @@ router.post('/wechat-login', async (req, res) => {
       const gender = wxUserInfo?.gender === 1 ? 'male' : wxUserInfo?.gender === 2 ? 'female' : '';
       
       user = await db.insert('users', {
+        phone: null,  // 微信登录用户没有手机号
         wechat_openid: openid,
         nickname: sanitize(nickname),
         avatar,
