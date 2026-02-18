@@ -17,7 +17,7 @@ function initDatabase() {
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       phone TEXT UNIQUE DEFAULT '',
-      wechat_openid TEXT UNIQUE DEFAULT '',
+      wechat_openid TEXT DEFAULT '',
       nickname TEXT NOT NULL DEFAULT '',
       avatar TEXT NOT NULL DEFAULT '',
       gender TEXT NOT NULL DEFAULT '',
@@ -227,14 +227,25 @@ function initTestData() {
     return;
   }
   
-  // 检查是否已有测试用户
-  const checkUser = db.prepare('SELECT id FROM users WHERE phone = ?').get('13800138001');
-  if (checkUser) {
+  // 检查是否已有足够的测试用户（至少9个）
+  const userCount = db.prepare('SELECT COUNT(*) as count FROM users').get().count;
+  if (userCount >= 9) {
     console.log('测试数据已存在，跳过初始化');
     return;
   }
 
   console.log('开始初始化测试数据...');
+  
+  // 清空现有数据重新初始化
+  db.exec('DELETE FROM messages');
+  db.exec('DELETE FROM conversations');
+  db.exec('DELETE FROM matches');
+  db.exec('DELETE FROM likes');
+  db.exec('DELETE FROM dislikes');
+  db.exec('DELETE FROM stars');
+  db.exec('DELETE FROM visitors');
+  db.exec('DELETE FROM user_profiles');
+  db.exec("DELETE FROM users WHERE phone LIKE '1380013800%'");
 
   // 插入测试用户
   const insertUser = db.prepare(`

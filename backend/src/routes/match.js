@@ -148,7 +148,7 @@ router.get('/recommendations', authenticate, async (req, res) => {
       // 构建性别过滤（推荐异性）
       let genderFilter = '';
       if (req.user.gender) {
-        genderFilter = 'AND u.gender != ? AND u.gender != ""';
+        genderFilter = "AND u.gender != ? AND u.gender != ''";
         params.push(req.user.gender);
       }
       
@@ -181,11 +181,14 @@ router.get('/recommendations', authenticate, async (req, res) => {
         LIMIT ? OFFSET ?
       `;
       
-      // 添加评分参数
+      // 合并所有参数：评分参数 + 过滤参数 + 分页参数
       const scoreParams = [myCity, myBirthYear, myEducation, myIncome];
-      params.push(parseInt(limit), offset);
+      const allParams = [...scoreParams, ...params, parseInt(limit), offset];
       
-      users = sqlite.prepare(sql).all(...scoreParams, ...params);
+      // 调试日志
+      logger.debug('SQL Query', { sql: sql.replace(/\s+/g, ' ').trim(), params: allParams });
+      
+      users = sqlite.prepare(sql).all(...allParams);
       
       // 格式化数据
       users = users.map(u => ({
