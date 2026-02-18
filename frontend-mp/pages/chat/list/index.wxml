@@ -19,6 +19,7 @@
       <view class="chat-info">
         <view class="info-row">
           <text class="nickname">{{item.user.nickname}}</text>
+          <text class="mock-badge" wx:if="{{item.isMock}}">{{isRTL ? 'سىناق' : '模拟'}}</text>
           <text class="time">{{item.timeText}}</text>
         </view>
         <view class="last-msg">{{item.lastMessage}}</view>

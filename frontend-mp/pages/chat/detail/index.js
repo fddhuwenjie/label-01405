@@ -1,6 +1,8 @@
 /**
  * 聊天详情页
- * 支持消息收发、自动轮询刷新
+ * 支持模拟会话和真实会话
+ * - 模拟会话：不轮询，发消息本地模拟
+ * - 真实会话：轮询刷新，发消息走接口
  */
 const app = getApp();
 const api = require('../../../utils/api');
@@ -15,18 +17,18 @@ Page({
     inputValue: '',
     toView: '',
     isRTL: false,
+    isMock: false,  // 是否是模拟会话
     t: {}
   },
 
-  // 轮询定时器
   pollTimer: null,
-  // 轮询间隔（毫秒）
   pollInterval: 3000,
 
   onLoad: function(options) {
     this.initLanguage();
     
     var matchId = options.matchId || '';
+    var isMock = options.isMock === '1';
     var partnerAvatar = '';
     var nickname = '';
     
@@ -42,9 +44,10 @@ Page({
 
     this.setData({
       matchId: matchId,
+      isMock: isMock,
       partnerAvatar: partnerAvatar,
-      myAvatar: userInfo.avatar || '',
-      visitorId: userInfo.id || '1'
+      myAvatar: userInfo.avatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face',
+      visitorId: String(userInfo.id || '1')
     });
 
     wx.setNavigationBarTitle({ title: nickname || this.data.t.chat });
@@ -52,23 +55,20 @@ Page({
   },
 
   onShow: function() {
-    // 页面显示时开始轮询
-    this.startPolling();
+    // 只有真实会话才轮询
+    if (!this.data.isMock) {
+      this.startPolling();
+    }
   },
 
   onHide: function() {
-    // 页面隐藏时停止轮询
     this.stopPolling();
   },
 
   onUnload: function() {
-    // 页面卸载时停止轮询
     this.stopPolling();
   },
 
-  /**
-   * 初始化语言设置
-   */
   initLanguage: function() {
     var lang = app.globalData.language || wx.getStorageSync('language') || 'zh';
     var isRTL = lang === 'ug';
@@ -93,19 +93,29 @@ Page({
    */
   loadMessages: function() {
     var that = this;
+    
+    // 模拟会话使用模拟数据
+    if (this.data.isMock) {
+      this.setData({ messages: this.getMockMessages() });
+      this.scrollToBottom();
+      return;
+    }
+    
+    // 真实会话从接口获取
     api.chat.getMessages(this.data.matchId).then(function(res) {
       var list = res.data && res.data.list ? res.data.list : [];
-      // 如果没有消息，使用模拟数据
-      if (list.length === 0) {
-        list = that.getMockMessages();
-      }
+      // 确保 senderId 是字符串以便与 visitorId 比较
+      list = list.map(function(msg) {
+        return {
+          ...msg,
+          senderId: String(msg.senderId || msg.sender_id)
+        };
+      });
       that.setData({ messages: list });
       that.scrollToBottom();
     }).catch(function(err) {
       console.log('加载消息失败:', err);
-      // 使用模拟数据
-      that.setData({ messages: that.getMockMessages() });
-      that.scrollToBottom();
+      that.setData({ messages: [] });
     });
   },
 
@@ -115,60 +125,25 @@ Page({
   getMockMessages: function() {
     var isRTL = this.data.isRTL;
     var visitorId = this.data.visitorId;
-    var partnerId = this.data.matchId;
+    var partnerId = 'partner';
     
     return [
-      {
-        id: '1',
-        senderId: partnerId,
-        content: isRTL ? 'ياخشىمۇسىز! 👋' : '你好呀！👋',
-        type: 'text'
-      },
-      {
-        id: '2',
-        senderId: visitorId,
-        content: isRTL ? 'ياخشىمۇسىز، تونۇشقىنىمدىن خۇشال 😊' : '你好，很高兴认识你 😊',
-        type: 'text'
-      },
-      {
-        id: '3',
-        senderId: partnerId,
-        content: isRTL ? 'مەنمۇ ناھايىتى خۇشال، قانداق ئىش قىلىسىز؟' : '我也很高兴，你是做什么工作的呀？',
-        type: 'text'
-      },
-      {
-        id: '4',
-        senderId: visitorId,
-        content: isRTL ? 'مەن پروگراممېر، سىز چۇ؟' : '我是程序员，你呢？',
-        type: 'text'
-      },
-      {
-        id: '5',
-        senderId: partnerId,
-        content: isRTL ? 'ۋاي، ناھايىتى ياخشى! مەن لايىھەلىگۈچى 🎨' : '哇，好厉害！我是设计师 🎨',
-        type: 'text'
-      }
+      { id: '1', senderId: partnerId, content: isRTL ? 'ياخشىمۇسىز! 👋' : '你好呀！👋', type: 'text' },
+      { id: '2', senderId: visitorId, content: isRTL ? 'ياخشىمۇسىز، تونۇشقىنىمدىن خۇشال 😊' : '你好，很高兴认识你 😊', type: 'text' },
+      { id: '3', senderId: partnerId, content: isRTL ? 'مەنمۇ ناھايىتى خۇشال، قانداق ئىش قىلىسىز؟' : '我也很高兴，你是做什么工作的呀？', type: 'text' },
+      { id: '4', senderId: visitorId, content: isRTL ? 'مەن پروگراممېر، سىز چۇ؟' : '我是程序员，你呢？', type: 'text' },
+      { id: '5', senderId: partnerId, content: isRTL ? 'ۋاي، ناھايىتى ياخشى! مەن لايىھەلىگۈچى 🎨' : '哇，好厉害！我是设计师 🎨', type: 'text' }
     ];
   },
 
-  /**
-   * 开始消息轮询
-   * 每隔一定时间自动刷新消息
-   */
   startPolling: function() {
     var that = this;
-    // 先停止已有的轮询
     this.stopPolling();
-    
-    // 开始新的轮询
     this.pollTimer = setInterval(function() {
       that.pollMessages();
     }, this.pollInterval);
   },
 
-  /**
-   * 停止消息轮询
-   */
   stopPolling: function() {
     if (this.pollTimer) {
       clearInterval(this.pollTimer);
@@ -176,26 +151,22 @@ Page({
     }
   },
 
-  /**
-   * 轮询获取新消息
-   */
   pollMessages: function() {
     var that = this;
+    if (this.data.isMock) return;
+    
     api.chat.getMessages(this.data.matchId).then(function(res) {
       var list = res.data && res.data.list ? res.data.list : [];
-      // 只有消息数量变化时才更新
-      if (list.length !== that.data.messages.length) {
+      if (list.length > 0 && list.length !== that.data.messages.length) {
+        list = list.map(function(msg) {
+          return { ...msg, senderId: String(msg.senderId || msg.sender_id) };
+        });
         that.setData({ messages: list });
         that.scrollToBottom();
       }
-    }).catch(function(err) {
-      // 静默失败，不影响用户体验
-    });
+    }).catch(function() {});
   },
 
-  /**
-   * 输入框内容变化
-   */
   onInput: function(e) {
     this.setData({ inputValue: e.detail.value });
   },
@@ -208,7 +179,6 @@ Page({
     var text = this.data.inputValue;
     if (!text || !text.trim()) return;
 
-    // 先在本地显示消息（乐观更新）
     var newMsg = {
       id: String(Date.now()),
       senderId: this.data.visitorId,
@@ -216,13 +186,29 @@ Page({
       type: 'text'
     };
 
+    // 先在本地显示
     var messages = this.data.messages.concat([newMsg]);
     this.setData({ messages: messages, inputValue: '' });
     this.scrollToBottom();
 
-    // 发送到服务器
-    api.chat.sendMessage(this.data.matchId, text).then(function(res) {
-      // 发送成功，可以更新消息ID
+    // 模拟会话：模拟对方回复
+    if (this.data.isMock) {
+      setTimeout(function() {
+        var replyMsg = {
+          id: String(Date.now()),
+          senderId: 'partner',
+          content: that.data.isRTL ? 'ياخشى، چۈشەندىم 😊' : '好的，收到啦 😊',
+          type: 'text'
+        };
+        that.setData({ messages: that.data.messages.concat([replyMsg]) });
+        that.scrollToBottom();
+      }, 1000);
+      return;
+    }
+
+    // 真实会话：发送到服务器
+    api.chat.sendMessage(this.data.matchId, text).then(function() {
+      // 发送成功
     }).catch(function(err) {
       console.log('发送失败:', err);
       wx.showToast({ 
@@ -232,9 +218,6 @@ Page({
     });
   },
 
-  /**
-   * 滚动到底部
-   */
   scrollToBottom: function() {
     var that = this;
     setTimeout(function() {

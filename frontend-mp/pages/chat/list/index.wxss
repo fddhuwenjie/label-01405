@@ -81,6 +81,20 @@
   color: #333;
 }
 
+.mock-badge {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  background: #ff9800;
+  color: #fff;
+  border-radius: 16rpx;
+  margin-left: 12rpx;
+}
+
+.rtl .mock-badge {
+  margin-left: 0;
+  margin-right: 12rpx;
+}
+
 .time {
   font-size: 24rpx;
   color: #999;
