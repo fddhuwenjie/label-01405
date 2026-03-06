@@ -6,6 +6,7 @@
  */
 const app = getApp();
 const api = require('../../../utils/api');
+const i18n = require('../../../utils/i18n');
 
 Page({
   data: {
@@ -72,13 +73,14 @@ Page({
   initLanguage: function() {
     var lang = app.globalData.language || wx.getStorageSync('language') || 'zh';
     var isRTL = lang === 'ug';
+    i18n.setLanguage(lang);
     
     this.setData({
       isRTL: isRTL,
       t: {
-        chat: isRTL ? 'پاراڭ' : '聊天',
-        placeholder: isRTL ? 'ئۇچۇر يېزىڭ...' : '输入消息...',
-        send: isRTL ? 'يوللاش' : '发送'
+        chat: i18n.t('chat.title'),
+        placeholder: i18n.t('chat.inputPlaceholder'),
+        send: i18n.t('chat.send')
       }
     });
 
@@ -212,7 +214,7 @@ Page({
     }).catch(function(err) {
       console.log('发送失败:', err);
       wx.showToast({ 
-        title: that.data.isRTL ? 'ئەۋەتىش مەغلۇپ' : '发送失败', 
+        title: i18n.t('chat.sendFailed'), 
         icon: 'none' 
       });
     });

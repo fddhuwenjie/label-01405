@@ -22,6 +22,7 @@ function request(options) {
       header: {
         'Content-Type': 'application/json',
         'Authorization': token ? `Bearer ${token}` : '',
+        'Accept-Language': wx.getStorageSync('language') || 'zh',
         ...options.header
       },
       success(res) {

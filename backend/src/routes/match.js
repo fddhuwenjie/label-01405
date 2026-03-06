@@ -67,6 +67,24 @@ router.get('/status', authenticate, async (req, res) => {
 });
 
 /**
+ * 根据请求语言本地化用户数据
+ */
+function localizeUser(user, lang) {
+  if (lang === 'ug') {
+    return {
+      ...user,
+      nickname: user.nickname_ug || user.nickname,
+      profiles: user.profiles ? {
+        ...user.profiles,
+        city: user.profiles.city_ug || user.profiles.city,
+        introduction: user.profiles.introduction_ug || user.profiles.introduction
+      } : user.profiles
+    };
+  }
+  return user;
+}
+
+/**
  * 获取推荐用户列表
  * GET /api/match/recommendations
  * 智能匹配：根据年龄、地域、学历、收入等条件推荐
@@ -165,8 +183,8 @@ router.get('/recommendations', authenticate, async (req, res) => {
       const myIncome = myProfile?.income || '';
       
       const sql = `
-        SELECT u.*, p.birth_year, p.height, p.weight, p.city, p.hometown, 
-               p.introduction, p.education, p.occupation, p.income,
+        SELECT u.*, p.birth_year, p.height, p.weight, p.city, p.city_ug, p.hometown, 
+               p.introduction, p.introduction_ug, p.education, p.occupation, p.income,
                (
                  CASE WHEN u.member_level = 'vip' THEN 100 ELSE 0 END +
                  CASE WHEN p.city = ? THEN 10 ELSE 0 END +
@@ -195,6 +213,7 @@ router.get('/recommendations', authenticate, async (req, res) => {
         id: u.id,
         phone: u.phone,
         nickname: u.nickname,
+        nickname_ug: u.nickname_ug || '',
         avatar: u.avatar,
         gender: u.gender,
         language: u.language,
@@ -205,8 +224,10 @@ router.get('/recommendations', authenticate, async (req, res) => {
           height: u.height,
           weight: u.weight,
           city: u.city,
+          city_ug: u.city_ug || '',
           hometown: u.hometown,
           introduction: u.introduction,
+          introduction_ug: u.introduction_ug || '',
           education: u.education,
           occupation: u.occupation,
           income: u.income
@@ -214,6 +235,10 @@ router.get('/recommendations', authenticate, async (req, res) => {
         match_score: u.match_score
       }));
     }
+    
+    // 根据请求语言本地化
+    const lang = req.headers['accept-language'] || req.user.language || 'zh';
+    users = users.map(u => localizeUser(u, lang));
     
     success(res, { list: users, page: parseInt(page), limit: parseInt(limit) });
   } catch (err) {
@@ -408,7 +433,11 @@ router.get('/liked', authenticate, async (req, res) => {
       }
     }
     
-    success(res, { list: users });
+    // 根据请求语言本地化
+    const lang = req.headers['accept-language'] || req.user.language || 'zh';
+    const localizedUsers = users.map(u => localizeUser({ ...u, profiles: u.profiles || {} }, lang));
+    
+    success(res, { list: localizedUsers });
   } catch (err) {
     logger.error('获取喜欢列表失败', { error: err.message, userId: req.userId });
     errors.serverError(res);
@@ -470,7 +499,11 @@ router.get('/starred', authenticate, async (req, res) => {
       }
     }
     
-    success(res, { list: users });
+    // 根据请求语言本地化
+    const lang = req.headers['accept-language'] || req.user.language || 'zh';
+    const localizedUsers = users.map(u => localizeUser({ ...u, profiles: u.profiles || {} }, lang));
+    
+    success(res, { list: localizedUsers });
   } catch (err) {
     logger.error('获取收藏列表失败', { error: err.message });
     errors.serverError(res);
@@ -523,8 +556,15 @@ router.get('/visitors', authenticate, async (req, res) => {
       }
     }
     
+    // 根据请求语言本地化
+    const lang = req.headers['accept-language'] || req.user.language || 'zh';
+    const localizedUsers = users.map(u => {
+      if (u.isBlurred) return u; // 模糊用户不需要本地化
+      return localizeUser({ ...u, profiles: u.profiles || {} }, lang);
+    });
+    
     success(res, { 
-      list: users, 
+      list: localizedUsers, 
       isVip,
       total: visitors.length,
       message: isVip ? null : '升级VIP查看完整访客信息'

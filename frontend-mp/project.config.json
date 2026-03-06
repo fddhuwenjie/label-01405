@@ -47,8 +47,8 @@
     "disableSWC": true
   },
   "compileType": "miniprogram",
-  "libVersion": "2.25.4",
-  "appid": "",
+  "libVersion": "3.14.1",
+  "appid": "wx8ed6cebc38235cd4",
   "projectname": "aiyuan-mp",
   "condition": {},
   "editorSetting": {

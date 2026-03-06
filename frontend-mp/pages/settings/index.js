@@ -42,6 +42,12 @@ Page({
         chinese: i18n.t('settings.chinese'),
         uyghur: i18n.t('settings.uyghur'),
         privacy: i18n.t('settings.privacy'),
+        showOnline: i18n.t('settings.showOnline'),
+        showDistance: i18n.t('settings.showDistance'),
+        showVisitors: i18n.t('settings.showVisitors'),
+        matchSettings: i18n.t('settings.matchSettings'),
+        crossLanguageMatch: i18n.t('settings.crossLanguageMatch'),
+        crossLanguageMatchDesc: i18n.t('settings.crossLanguageMatchDesc'),
         notification: i18n.t('settings.notification'),
         about: i18n.t('settings.about'),
         feedback: i18n.t('settings.feedback'),
@@ -94,10 +100,10 @@ Page({
     
     const that = this;
     wx.showModal({
-      title: '切换语言 / تىل ئۆزگەرتىش',
-      content: lang === 'ug' ? '确定切换到维吾尔语吗？' : '确定切换到中文吗？',
-      confirmText: '确定',
-      cancelText: '取消',
+      title: i18n.t('settings.switchLangTitle'),
+      content: lang === 'ug' ? i18n.t('settings.switchToUg') : i18n.t('settings.switchToZh'),
+      confirmText: i18n.t('common.confirm'),
+      cancelText: i18n.t('common.cancel'),
       success: function(res) {
         console.log('modal result:', res);
         if (res.confirm) {
@@ -105,8 +111,9 @@ Page({
           app.globalData.language = lang;
           wx.setStorageSync('language', lang);
           
+          i18n.setLanguage(lang);
           wx.showToast({
-            title: lang === 'ug' ? 'تىل ئۆزگەردى' : '语言已切换',
+            title: i18n.t('settings.langSwitched'),
             icon: 'success'
           });
 
@@ -130,7 +137,7 @@ Page({
     wx.setStorageSync('privacySettings', newSettings);
     
     wx.showToast({
-      title: this.data.isRTL ? 'ساقلاندى' : '已保存',
+      title: i18n.t('settings.saved'),
       icon: 'success'
     });
   },
@@ -161,7 +168,7 @@ Page({
     api.user.updateProfile({ cross_language_match: value }).catch(() => {});
     
     wx.showToast({
-      title: this.data.isRTL ? 'ساقلاندى' : '已保存',
+      title: i18n.t('settings.saved'),
       icon: 'success'
     });
   },
@@ -179,11 +186,9 @@ Page({
   openAbout() {
     wx.showModal({
       title: this.data.t.about,
-      content: this.data.isRTL 
-        ? 'مۇھەببەت چېشمىسى\nئۇيغۇر-خەنزۇ قوش تىللىق سۆيۈشۈش دېتالى\nنەشرى: 1.0.0' 
-        : '爱缘\n维汉双语相亲小程序\n版本: 1.0.0',
+      content: i18n.t('settings.aboutContent'),
       showCancel: false,
-      confirmText: this.data.isRTL ? 'جەزملەش' : '确定'
+      confirmText: i18n.t('common.confirm')
     });
   },
 
@@ -193,11 +198,9 @@ Page({
   openFeedback() {
     wx.showModal({
       title: this.data.t.feedback,
-      content: this.data.isRTL 
-        ? 'ئېلخەت: feedback@aiyuan.com\nتېلېفون: 400-123-4567' 
-        : '邮箱: feedback@aiyuan.com\n电话: 400-123-4567',
+      content: i18n.t('settings.feedbackContent'),
       showCancel: false,
-      confirmText: this.data.isRTL ? 'جەزملەش' : '确定'
+      confirmText: i18n.t('common.confirm')
     });
   },
 
@@ -207,10 +210,10 @@ Page({
    */
   clearCache() {
     wx.showModal({
-      title: this.data.isRTL ? 'جەزملەش' : '确认',
-      content: this.data.isRTL ? 'غەملەكنى تازىلامسىز؟' : '确定清除缓存吗？',
-      confirmText: this.data.isRTL ? 'جەزملەش' : '确定',
-      cancelText: this.data.isRTL ? 'بىكار' : '取消',
+      title: i18n.t('common.confirm'),
+      content: i18n.t('settings.clearConfirm'),
+      confirmText: i18n.t('common.confirm'),
+      cancelText: i18n.t('common.cancel'),
       success: (res) => {
         if (res.confirm) {
           // 保留登录信息和语言设置
@@ -226,7 +229,7 @@ Page({
           if (language) wx.setStorageSync('language', language);
           
           wx.showToast({
-            title: this.data.isRTL ? 'تازىلاندى' : '清除成功',
+            title: i18n.t('settings.clearSuccess'),
             icon: 'success'
           });
         }

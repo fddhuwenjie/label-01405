@@ -3,6 +3,7 @@
  */
 const app = getApp();
 const api = require('../../../utils/api');
+const i18n = require('../../../utils/i18n');
 
 Page({
   data: {
@@ -20,19 +21,20 @@ Page({
   initLanguage() {
     const lang = app.globalData.language || wx.getStorageSync('language') || 'zh';
     const isRTL = lang === 'ug';
+    i18n.setLanguage(lang);
     
     this.setData({
       isRTL: isRTL,
       t: {
-        title: isRTL ? 'يۇلتۇز قويغانلار' : '标星收藏',
-        chat: isRTL ? 'پاراڭ' : '聊天',
-        empty: isRTL ? 'ساقلانغان كىشى يوق' : '还没有收藏的人',
-        loading: isRTL ? 'يۈكلىنىۋاتىدۇ...' : '加载中...',
-        age: isRTL ? ' ياش' : '岁',
-        confirm: isRTL ? 'جەزملەش' : '提示',
-        cancelStar: isRTL ? 'نىڭ يۇلتۇزىنى ئۆچۈرەمسىز؟' : '吗？',
-        cancelStarPrefix: isRTL ? '' : '确定取消收藏 ',
-        canceled: isRTL ? 'ئۆچۈرۈلدى' : '已取消收藏'
+        title: i18n.t('profile.starredList'),
+        chat: i18n.t('profile.starredChat'),
+        empty: i18n.t('profile.starredEmpty'),
+        loading: i18n.t('common.loading'),
+        age: i18n.t('profile.age'),
+        confirm: i18n.t('profile.confirm'),
+        cancelStar: i18n.t('profile.cancelStarSuffix'),
+        cancelStarPrefix: i18n.t('profile.cancelStarPrefix'),
+        canceled: i18n.t('profile.cancelStarDone')
       }
     });
 

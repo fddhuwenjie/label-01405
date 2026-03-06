@@ -40,16 +40,16 @@ Page({
     
     this.setData({
       isRTL: isRTL,
-      tabs: isRTL ? ['تەۋسىيە', 'يېقىن', 'يېڭى'] : ['推荐', '附近', '新人'],
+      tabs: [i18n.t('home.recommend'), i18n.t('home.nearby'), i18n.t('home.new')],
       t: {
         newBadge: i18n.t('home.new'),
-        noData: isRTL ? 'ئۇچۇر يوق' : '暂无数据',
+        noData: i18n.t('home.noData'),
         loading: i18n.t('common.loading'),
-        age: isRTL ? ' ياش' : '岁'
+        age: i18n.t('home.age')
       }
     });
 
-    wx.setNavigationBarTitle({ title: isRTL ? 'بايقاش' : '发现' });
+    wx.setNavigationBarTitle({ title: i18n.t('home.title') });
     wx.setNavigationBarColor({
       frontColor: '#ffffff',
       backgroundColor: isRTL ? '#3498db' : '#e74c3c'
@@ -65,17 +65,19 @@ Page({
     const newLang = currentLang === 'zh' ? 'ug' : 'zh';
     
     wx.showModal({
-      title: '切换语言 / تىل ئۆزگەرتىش',
-      content: newLang === 'ug' ? '确定切换到维吾尔语吗？' : '确定切换到中文吗？',
-      confirmText: '确定',
-      cancelText: '取消',
+      title: i18n.t('settings.switchLangTitle'),
+      content: newLang === 'ug' ? i18n.t('settings.switchToUg') : i18n.t('settings.switchToZh'),
+      confirmText: i18n.t('common.confirm'),
+      cancelText: i18n.t('common.cancel'),
       success: (res) => {
         if (res.confirm) {
           app.globalData.language = newLang;
           wx.setStorageSync('language', newLang);
           
+          // 切换后用新语言显示提示
+          i18n.setLanguage(newLang);
           wx.showToast({
-            title: newLang === 'ug' ? 'تىل ئۆزگەردى' : '语言已切换',
+            title: i18n.t('settings.langSwitched'),
             icon: 'success'
           });
 

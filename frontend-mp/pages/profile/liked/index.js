@@ -3,6 +3,7 @@
  */
 const app = getApp();
 const api = require('../../../utils/api');
+const i18n = require('../../../utils/i18n');
 
 Page({
   data: {
@@ -23,16 +24,17 @@ Page({
   initLanguage() {
     const lang = app.globalData.language || wx.getStorageSync('language') || 'zh';
     const isRTL = lang === 'ug';
+    i18n.setLanguage(lang);
     
     this.setData({
       isRTL: isRTL,
       t: {
-        title: isRTL ? 'ياقتۇرغانلىرىم' : '我喜欢的',
-        chat: isRTL ? 'پاراڭ' : '聊天',
-        waiting: isRTL ? 'ساقلاۋاتىدۇ' : '等待回应',
-        empty: isRTL ? 'ياقتۇرغان كىشى يوق' : '还没有喜欢的人',
-        loading: isRTL ? 'يۈكلىنىۋاتىدۇ...' : '加载中...',
-        age: isRTL ? ' ياش' : '岁'
+        title: i18n.t('profile.liked'),
+        chat: i18n.t('profile.likedChat'),
+        waiting: i18n.t('profile.likedWaiting'),
+        empty: i18n.t('profile.likedEmpty'),
+        loading: i18n.t('common.loading'),
+        age: i18n.t('profile.age')
       }
     });
 

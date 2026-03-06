@@ -19,6 +19,7 @@ function initDatabase() {
       phone TEXT DEFAULT NULL,
       wechat_openid TEXT DEFAULT NULL,
       nickname TEXT NOT NULL DEFAULT '',
+      nickname_ug TEXT NOT NULL DEFAULT '',
       avatar TEXT NOT NULL DEFAULT '',
       gender TEXT NOT NULL DEFAULT '',
       language TEXT NOT NULL DEFAULT 'zh',
@@ -32,6 +33,13 @@ function initDatabase() {
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
   `);
+
+  // 兼容旧表：如果 nickname_ug 列不存在则添加
+  try {
+    db.exec(`ALTER TABLE users ADD COLUMN nickname_ug TEXT NOT NULL DEFAULT ''`);
+  } catch (e) {
+    // 列已存在，忽略
+  }
   
   // 为 phone 和 wechat_openid 创建唯一索引（允许 NULL）
   db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users(phone) WHERE phone IS NOT NULL AND phone != ''`);
@@ -49,14 +57,20 @@ function initDatabase() {
       occupation TEXT NOT NULL DEFAULT '',
       income TEXT NOT NULL DEFAULT '',
       city TEXT NOT NULL DEFAULT '',
+      city_ug TEXT NOT NULL DEFAULT '',
       hometown TEXT NOT NULL DEFAULT '',
       introduction TEXT NOT NULL DEFAULT '',
+      introduction_ug TEXT NOT NULL DEFAULT '',
       requirements TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY (user_id) REFERENCES users(id)
     )
   `);
+
+  // 兼容旧表：如果新列不存在则添加
+  try { db.exec(`ALTER TABLE user_profiles ADD COLUMN city_ug TEXT NOT NULL DEFAULT ''`); } catch (e) {}
+  try { db.exec(`ALTER TABLE user_profiles ADD COLUMN introduction_ug TEXT NOT NULL DEFAULT ''`); } catch (e) {}
 
   // 喜欢记录表
   db.exec(`
@@ -253,39 +267,39 @@ function initTestData() {
 
   // 插入测试用户
   const insertUser = db.prepare(`
-    INSERT INTO users (phone, nickname, avatar, gender, language, member_level, daily_matches)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO users (phone, nickname, nickname_ug, avatar, gender, language, member_level, daily_matches)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   const insertProfile = db.prepare(`
-    INSERT INTO user_profiles (user_id, birth_year, height, education, occupation, income, city, hometown, introduction, requirements)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO user_profiles (user_id, birth_year, height, education, occupation, income, city, city_ug, hometown, introduction, introduction_ug, requirements)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   // 测试用户1（当前登录用户）
-  const user1 = insertUser.run('13800138001', '测试用户', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face', 'male', 'zh', 'free', 5);
+  const user1 = insertUser.run('13800138001', '测试用户', 'سىناق ئىشلەتكۈچى', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face', 'male', 'zh', 'free', 5);
   const testUserId = user1.lastInsertRowid;
-  insertProfile.run(testUserId, 1995, 175, 'bachelor', '程序员', 'level3', '北京', '山东', '热爱生活，喜欢旅行', '希望找到志同道合的人');
+  insertProfile.run(testUserId, 1995, 175, 'bachelor', '程序员', 'level3', '北京', 'بېيجىڭ', '山东', '热爱生活，喜欢旅行', 'ھايات ياخشى كۆرىمەن، سەيھەتنى ياخشى كۆرىمەن', '希望找到志同道合的人');
 
-  // 推荐用户
+  // 推荐用户 [phone, nickname, nickname_ug, avatar, gender, lang, birthYear, height, city, city_ug, intro, intro_ug]
   const users = [
-    ['13800138002', '小美', 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=face', 'female', 'zh', 1998, 165, '北京', '喜欢旅行和美食，希望遇到有趣的灵魂 ✨'],
-    ['13800138003', '阿依古丽', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=face', 'female', 'ug', 1996, 168, '乌鲁木齐', 'سەيھەت ۋە تاماقنى ياخشى كۆرىمەن 🌸'],
-    ['13800138004', '小红', 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop&crop=face', 'female', 'zh', 1999, 162, '上海', '热爱生活，期待遇见对的人 💕'],
-    ['13800138005', '古丽娜', 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=400&fit=crop&crop=face', 'female', 'ug', 1997, 170, '喀什', 'ھايات ياخشى كۆرىمەن 🌷'],
-    ['13800138006', '小雪', 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400&h=400&fit=crop&crop=face', 'female', 'zh', 2000, 160, '杭州', '爱笑的女孩运气不会太差 😊'],
-    ['13800138007', '帕提曼', 'https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=400&h=400&fit=crop&crop=face', 'female', 'ug', 1998, 165, '和田', 'ئاددىي ھايات ياخشى كۆرىمەن 🌺'],
-    ['13800138008', '小丽', 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face', 'female', 'zh', 1997, 163, '北京朝阳', '就在你附近，缘分让我们相遇 🌟'],
-    ['13800138009', '茹仙古丽', 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face', 'female', 'ug', 1999, 167, '北京海淀', 'يېقىن ئەتراپتا 💫']
+    ['13800138002', '小美', 'كىچىك گۈزەل', 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=face', 'female', 'zh', 1998, 165, '北京', 'بېيجىڭ', '喜欢旅行和美食，希望遇到有趣的灵魂 ✨', 'سەيھەت ۋە تاماقنى ياخشى كۆرىمەن ✨'],
+    ['13800138003', '阿依古丽', 'ئايگۈل', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=face', 'female', 'ug', 1996, 168, '乌鲁木齐', 'ئۈرۈمچى', 'سەيھەت ۋە تاماقنى ياخشى كۆرىمەن 🌸', 'سەيھەت ۋە تاماقنى ياخشى كۆرىمەن 🌸'],
+    ['13800138004', '小红', 'كىچىك قىزىل', 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop&crop=face', 'female', 'zh', 1999, 162, '上海', 'شاڭخەي', '热爱生活，期待遇见对的人 💕', 'ھايات ياخشى كۆرىمەن، توغرا ئادەمنى ساقلايمەن 💕'],
+    ['13800138005', '古丽娜', 'گۈلنار', 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=400&fit=crop&crop=face', 'female', 'ug', 1997, 170, '喀什', 'قەشقەر', 'ھايات ياخشى كۆرىمەن 🌷', 'ھايات ياخشى كۆرىمەن 🌷'],
+    ['13800138006', '小雪', 'كىچىك قار', 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400&h=400&fit=crop&crop=face', 'female', 'zh', 2000, 160, '杭州', 'خاڭجۇ', '爱笑的女孩运气不会太差 😊', 'كۈلگەن قىزنىڭ بەختى ياخشى بولىدۇ 😊'],
+    ['13800138007', '帕提曼', 'پاتىمان', 'https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=400&h=400&fit=crop&crop=face', 'female', 'ug', 1998, 165, '和田', 'خوتەن', 'ئاددىي ھايات ياخشى كۆرىمەن 🌺', 'ئاددىي ھايات ياخشى كۆرىمەن 🌺'],
+    ['13800138008', '小丽', 'كىچىك چىرايلىق', 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face', 'female', 'zh', 1997, 163, '北京朝阳', 'بېيجىڭ چاۋياڭ', '就在你附近，缘分让我们相遇 🌟', 'يېقىنىڭىزدا، تەقدىر بىزنى يولۇقتۇردى 🌟'],
+    ['13800138009', '茹仙古丽', 'روشەنگۈل', 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face', 'female', 'ug', 1999, 167, '北京海淀', 'بېيجىڭ خايدىيەن', 'يېقىن ئەتراپتا 💫', 'يېقىن ئەتراپتا 💫']
   ];
 
   const userIds = [testUserId]; // 存储所有用户ID
   
-  users.forEach(([phone, nickname, avatar, gender, lang, birthYear, height, city, intro]) => {
-    const result = insertUser.run(phone, nickname, avatar, gender, lang, 'free', 5);
+  users.forEach(([phone, nickname, nicknameUg, avatar, gender, lang, birthYear, height, city, cityUg, intro, introUg]) => {
+    const result = insertUser.run(phone, nickname, nicknameUg, avatar, gender, lang, 'free', 5);
     const userId = result.lastInsertRowid;
     userIds.push(userId);
-    insertProfile.run(userId, birthYear, height, 'bachelor', '', '', city, '', intro, '');
+    insertProfile.run(userId, birthYear, height, 'bachelor', '', '', city, cityUg, '', intro, introUg, '');
   });
 
   // 使用实际的用户ID

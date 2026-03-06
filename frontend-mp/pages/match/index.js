@@ -52,24 +52,25 @@ Page({
     this.setData({
       isRTL: isRTL,
       t: {
-        title: isRTL ? 'ماسلاشتۇرۇش' : '匹配',
-        emptyTitle: isRTL ? 'بۈگۈنكى تەۋسىيە تامام' : '今日推荐已看完',
-        emptyDesc: isRTL ? 'ئەتە يەنە كېلىڭ' : '明天再来发现更多有缘人',
-        emptyTitleVip: isRTL ? 'ئەتراپتا ئادەم يوق' : '附近暂无更多用户',
-        emptyDescVip: isRTL ? 'كېيىن قايتا سىناڭ' : '稍后再来看看吧',
-        refresh: isRTL ? 'قايتا سىناش' : '刷新试试',
-        matchSuccess: isRTL ? 'ماسلاشتى' : '配对成功',
-        matchDesc: isRTL ? 'سىز بىلەن ئۆزئارا ياقتۇرىسىلەر' : '互相喜欢',
-        sayHi: isRTL ? 'سالام ئېيتىش' : '打个招呼',
-        sendMsg: isRTL ? 'ئۇچۇر يوللاش' : '发消息',
-        continue: isRTL ? 'داۋاملاشتۇرۇش' : '继续匹配',
-        age: isRTL ? ' ياش' : '岁',
-        remaining: isRTL ? 'بۈگۈن قالغان سانى' : '今日剩余',
-        times: isRTL ? ' قېتىم' : '次',
-        unlimited: isRTL ? 'چەكسىز' : '无限',
-        noRemaining: isRTL ? 'بۈگۈنكى سانىڭىز تۈگىدى' : '今日匹配次数已用完',
-        upgradeVip: isRTL ? 'VIP گە يۈكسىلىپ چەكسىز ماسلاشتۇرۇڭ' : '升级VIP享受无限匹配',
-        sayHiSent: i18n.t('match.sayHiSent')
+        title: i18n.t('match.title'),
+        emptyTitle: i18n.t('match.emptyTitle'),
+        emptyDesc: i18n.t('match.emptyDesc'),
+        emptyTitleVip: i18n.t('match.emptyTitleVip'),
+        emptyDescVip: i18n.t('match.emptyDescVip'),
+        refresh: i18n.t('match.refresh'),
+        matchSuccess: i18n.t('match.matchSuccess'),
+        matchDesc: i18n.t('match.matchDesc'),
+        sayHi: i18n.t('match.sayHi'),
+        sendMsg: i18n.t('match.sendMsg'),
+        continue: i18n.t('match.continue'),
+        age: i18n.t('match.age'),
+        remaining: i18n.t('match.remainingToday'),
+        times: i18n.t('match.times'),
+        unlimited: i18n.t('match.unlimited'),
+        noRemaining: i18n.t('match.noRemaining'),
+        upgradeVip: i18n.t('match.upgradeVip'),
+        sayHiSent: i18n.t('match.sayHiSent'),
+        cancel: i18n.t('common.cancel')
       }
     });
 
@@ -233,15 +234,15 @@ Page({
       const isStarred = res.data?.starred;
       wx.showToast({ 
         title: isStarred 
-          ? (isRTL ? 'ساقلاندى' : '已收藏') 
-          : (isRTL ? 'ئۆچۈرۈلدى' : '已取消收藏'), 
+          ? i18n.t('match.starred')
+          : i18n.t('match.unstarred'), 
         icon: 'success' 
       });
     } catch (err) {
       console.error('收藏失败:', err);
       // 模拟成功
       wx.showToast({ 
-        title: isRTL ? 'ساقلاندى' : '已收藏', 
+        title: i18n.t('match.starred'), 
         icon: 'success' 
       });
     }
@@ -266,7 +267,7 @@ Page({
     if (!matchedUser) return;
     
     // 发送打招呼消息
-    api.chat.sendMessage(matchedUser.id, '👋 你好，很高兴认识你！').then(() => {
+    api.chat.sendMessage(matchedUser.id, i18n.t('match.sayHiMsg')).then(() => {
       wx.showToast({ title: t.sayHiSent || i18n.t('match.sayHiSent'), icon: 'success' });
       this.closeMatch();
     }).catch(() => {

@@ -3,6 +3,7 @@
  */
 const app = getApp();
 const api = require('../../../utils/api');
+const i18n = require('../../../utils/i18n');
 
 Page({
   data: {
@@ -21,18 +22,19 @@ Page({
   initLanguage() {
     const lang = app.globalData.language || wx.getStorageSync('language') || 'zh';
     const isRTL = lang === 'ug';
+    i18n.setLanguage(lang);
     
     this.setData({
       isRTL: isRTL,
       t: {
-        title: isRTL ? 'زىيارەتچىلەر' : '访客记录',
-        empty: isRTL ? 'زىيارەتچى يوق' : '还没有访客',
-        loading: isRTL ? 'يۈكلىنىۋاتىدۇ...' : '加载中...',
-        age: isRTL ? ' ياش' : '岁',
-        justNow: isRTL ? 'ھازىر' : '刚刚',
-        hourAgo: isRTL ? 'سائەت ئىلگىرى' : '小时前',
-        vipTip: isRTL ? 'VIP گە يۈكسىلىپ تولۇق ئۇچۇرنى كۆرۈڭ' : '升级VIP查看完整访客信息',
-        upgradeVip: isRTL ? 'VIP گە يۈكسىلىش' : '升级VIP'
+        title: i18n.t('profile.visitorsTitle'),
+        empty: i18n.t('profile.visitorsEmpty'),
+        loading: i18n.t('common.loading'),
+        age: i18n.t('profile.age'),
+        justNow: i18n.t('profile.visitorsJustNow'),
+        hourAgo: i18n.t('profile.visitorsHourAgo'),
+        vipTip: i18n.t('profile.visitorsVipTip'),
+        upgradeVip: i18n.t('profile.visitorsUpgradeVip')
       }
     });
 
@@ -66,7 +68,7 @@ Page({
       wx.showModal({
         title: this.data.t.vipTip,
         confirmText: this.data.t.upgradeVip,
-        cancelText: this.data.isRTL ? 'بىكار' : '取消',
+        cancelText: i18n.t('common.cancel'),
         success: (res) => {
           if (res.confirm) {
             wx.navigateTo({ url: '/pages/member/index' });

@@ -61,7 +61,7 @@
   <view class="match-modal" wx:if="{{showMatch}}" bindtap="closeMatch">
     <view class="modal-box" catchtap="">
       <text class="modal-title">🎉 {{t.matchSuccess}}</text>
-      <text class="modal-desc">{{isRTL ? matchedUser.nickname + ' بىلەن ' + t.matchDesc : '你和 ' + matchedUser.nickname + ' ' + t.matchDesc}}</text>
+      <text class="modal-desc">{{isRTL ? matchedUser.nickname + ' بىلەن ' + t.matchDesc : t.matchDesc + ' ' + matchedUser.nickname}}</text>
       <view class="modal-avatars">
         <image class="modal-avatar" src="{{myAvatar}}" mode="aspectFill" />
         <text class="modal-heart">💕</text>
@@ -82,7 +82,7 @@
       <text class="modal-desc">{{t.upgradeVip}}</text>
       <view class="modal-actions">
         <view class="modal-btn primary" bindtap="goVip">👑 {{t.upgradeVip}}</view>
-        <view class="modal-btn" bindtap="closeVipTip">{{isRTL ? 'بىكار' : '取消'}}</view>
+        <view class="modal-btn" bindtap="closeVipTip">{{t.cancel}}</view>
       </view>
     </view>
   </view>

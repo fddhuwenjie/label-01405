@@ -3,6 +3,7 @@
  */
 const app = getApp();
 const api = require('../../../utils/api');
+const i18n = require('../../../utils/i18n');
 
 Page({
   data: {
@@ -24,17 +25,19 @@ Page({
   initLanguage() {
     const lang = app.globalData.language || wx.getStorageSync('language') || 'zh';
     const isRTL = lang === 'ug';
+    i18n.setLanguage(lang);
     
     this.setData({
       isRTL: isRTL,
       t: {
-        title: isRTL ? 'ئۇچۇرلار' : '消息',
-        empty: isRTL ? 'ئۇچۇر يوق' : '暂无消息',
-        emptyDesc: isRTL ? 'ماسلاشتۇرۇش بېتىگە بېرىپ ئىزدەڭ' : '去匹配页面找到心仪的TA吧',
-        loading: isRTL ? 'يۈكلىنىۋاتىدۇ...' : '加载中...',
-        justNow: isRTL ? 'ھازىر' : '刚刚',
-        minAgo: isRTL ? 'مىنۇت ئىلگىرى' : '分钟前',
-        hourAgo: isRTL ? 'سائەت ئىلگىرى' : '小时前'
+        title: i18n.t('chat.title'),
+        empty: i18n.t('chat.noConversation'),
+        emptyDesc: i18n.t('chat.emptyDesc'),
+        loading: i18n.t('common.loading'),
+        justNow: i18n.t('chat.justNow'),
+        minAgo: i18n.t('chat.minAgo'),
+        hourAgo: i18n.t('chat.hourAgo'),
+        mock: i18n.t('chat.mock')
       }
     });
 

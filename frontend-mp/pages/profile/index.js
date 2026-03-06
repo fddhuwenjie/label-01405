@@ -3,6 +3,7 @@
  */
 const app = getApp();
 const api = require('../../utils/api');
+const i18n = require('../../utils/i18n');
 
 Page({
   data: {
@@ -28,25 +29,26 @@ Page({
   initLanguage() {
     const lang = app.globalData.language || wx.getStorageSync('language') || 'zh';
     const isRTL = lang === 'ug';
+    i18n.setLanguage(lang);
     
     this.setData({
       isRTL: isRTL,
       t: {
-        title: isRTL ? 'مېنىڭ' : '我的',
-        noNickname: isRTL ? 'تەخەللۇس يوق' : '未设置昵称',
-        age: isRTL ? ' ياش' : '岁',
-        edit: isRTL ? 'تەھرىرلەش' : '编辑',
-        vip: isRTL ? 'VIP ئەزا' : 'VIP会员',
-        joinVip: isRTL ? 'ئەزا بولۇپ كۆپ ئىمتىيازغا ئېرىشىڭ' : '开通会员享更多特权',
-        liked: isRTL ? 'ياقتۇرغانلىرىم' : '我喜欢的',
-        starred: isRTL ? 'يۇلتۇز' : '标星',
-        visitors: isRTL ? 'زىيارەتچىلەر' : '访客',
-        starredList: isRTL ? 'يۇلتۇز قويغانلار' : '标星收藏',
-        memberCenter: isRTL ? 'ئەزالىق مەركىزى' : '会员中心',
-        settings: isRTL ? 'تەڭشەك' : '设置',
-        logout: isRTL ? 'چېكىنىش' : '退出登录',
-        logoutConfirm: isRTL ? 'چېكىنەمسىز؟' : '确定要退出登录吗？',
-        confirm: isRTL ? 'جەزملەش' : '提示'
+        title: i18n.t('profile.title'),
+        noNickname: i18n.t('profile.noNickname'),
+        age: i18n.t('profile.age'),
+        edit: i18n.t('profile.edit'),
+        vip: i18n.t('profile.vip'),
+        joinVip: i18n.t('profile.joinVip'),
+        liked: i18n.t('profile.liked'),
+        starred: i18n.t('profile.starred'),
+        visitors: i18n.t('profile.visitors'),
+        starredList: i18n.t('profile.starredList'),
+        memberCenter: i18n.t('profile.member'),
+        settings: i18n.t('profile.settings'),
+        logout: i18n.t('profile.logout'),
+        logoutConfirm: i18n.t('profile.logoutConfirm'),
+        confirm: i18n.t('profile.confirm')
       }
     });
 

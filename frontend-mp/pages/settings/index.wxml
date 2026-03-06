@@ -32,15 +32,15 @@
     <view class="section-title">{{t.privacy}}</view>
     <view class="privacy-options">
       <view class="privacy-item">
-        <text>{{isRTL ? 'ئاكتىپلىق ھالىتىنى كۆرسىتىش' : '显示在线状态'}}</text>
+        <text>{{t.showOnline}}</text>
         <switch checked="{{privacySettings.showOnline}}" color="{{isRTL ? '#3498db' : '#e74c3c'}}" bindchange="onPrivacyChange" data-key="showOnline" />
       </view>
       <view class="privacy-item">
-        <text>{{isRTL ? 'مەسافىنى كۆرسىتىش' : '显示距离'}}</text>
+        <text>{{t.showDistance}}</text>
         <switch checked="{{privacySettings.showDistance}}" color="{{isRTL ? '#3498db' : '#e74c3c'}}" bindchange="onPrivacyChange" data-key="showDistance" />
       </view>
       <view class="privacy-item">
-        <text>{{isRTL ? 'زىيارەتچىلەرنى كۆرسىتىش' : '显示访客'}}</text>
+        <text>{{t.showVisitors}}</text>
         <switch checked="{{privacySettings.showVisitors}}" color="{{isRTL ? '#3498db' : '#e74c3c'}}" bindchange="onPrivacyChange" data-key="showVisitors" />
       </view>
     </view>
@@ -48,12 +48,12 @@
 
   <!-- 匹配设置 -->
   <view class="section">
-    <view class="section-title">{{isRTL ? 'ماسلاشتۇرۇش تەڭشىكى' : '匹配设置'}}</view>
+    <view class="section-title">{{t.matchSettings}}</view>
     <view class="privacy-options">
       <view class="privacy-item">
         <view class="item-info">
-          <text>{{isRTL ? 'تىل ھالقىغان ماسلاشتۇرۇش' : '跨语言匹配'}}</text>
-          <text class="item-desc">{{isRTL ? 'باشقا تىلدىكى ئىشلەتكۈچىلەرنى ماسلاشتۇرۇش' : '匹配不同语言的用户'}}</text>
+          <text>{{t.crossLanguageMatch}}</text>
+          <text class="item-desc">{{t.crossLanguageMatchDesc}}</text>
         </view>
         <switch checked="{{crossLanguageMatch}}" color="{{isRTL ? '#3498db' : '#e74c3c'}}" bindchange="onCrossLanguageChange" />
       </view>
