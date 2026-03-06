@@ -177,7 +177,7 @@ module.exports = {
     payFailed: "تۆلەش مەغلۇپ بولدى",
     mockPayTitle: "سىناق تۆلەش",
     mockPayContent: "ئاچقۇچىلار مۇھىتىدا سىناق تۆلەش ئىشلىتىلىدۇ",
-    mockPayConfirm: "تۆلەش"
+    mockPayConfirm: "تۆلە"
   },
   settings: {
     title: "تەڭشەكلەر",
@@ -207,7 +207,7 @@ module.exports = {
   },
   common: {
     confirm: "جەزم",
-    cancel: "بىكار",
+    cancel: "ياق",
     loading: "يۈكلىنىۋاتىدۇ...",
     success: "مۇۋەپپەقىيەتلىك",
     error: "خاتالىق",
