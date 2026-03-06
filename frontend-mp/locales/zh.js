@@ -39,7 +39,15 @@ module.exports = {
     selectGenderTip: "请选择性别",
     nicknameTooShort: "昵称至少2个字符",
     success: "注册成功",
-    failed: "保存失败"
+    failed: "保存失败",
+    basicInfo: "基础资料",
+    birthYear: "出生年份",
+    birthYearPlaceholder: "请选择出生年份",
+    city: "所在城市",
+    cityPlaceholder: "请选择所在城市",
+    introduction: "自我介绍",
+    introPlaceholder: "简单介绍一下自己",
+    skip: "跳过"
   },
   tabbar: {
     home: "首页",

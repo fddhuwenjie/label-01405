@@ -201,7 +201,7 @@ Page({
       title: 'ئىشلەتكۈچى كېلىشىمى',
       content: 'ئىشلەتكۈچى كېلىشىمى مەزمۇنى...',
       showCancel: false,
-      confirmText: 'جەزملەش'
+      confirmText: 'جەزم'
     });
   },
 
@@ -210,7 +210,7 @@ Page({
       title: 'شەخسىيەت سىياسىتى',
       content: 'شەخسىيەت سىياسىتى مەزمۇنى...',
       showCancel: false,
-      confirmText: 'جەزملەش'
+      confirmText: 'جەزم'
     });
   }
 });

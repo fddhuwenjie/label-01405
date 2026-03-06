@@ -39,7 +39,15 @@ module.exports = {
     selectGenderTip: "جىنسىڭىزنى تاللاڭ",
     nicknameTooShort: "تەخەللۇس 2 ھەرپتىن كەم بولمىسۇن",
     success: "مۇۋەپپەقىيەتلىك",
-    failed: "مەغلۇپ بولدى"
+    failed: "مەغلۇپ بولدى",
+    basicInfo: "ئاساسىي ئۇچۇر",
+    birthYear: "تۇغۇلغان يىل",
+    birthYearPlaceholder: "تۇغۇلغان يىلنى تاللاڭ",
+    city: "تۇرۇۋاتقان شەھەر",
+    cityPlaceholder: "شەھەرنى تاللاڭ",
+    introduction: "ئۆزىنى تونۇشتۇرۇش",
+    introPlaceholder: "ئۆزىڭىزنى قىسقىچە تونۇشتۇرۇڭ",
+    skip: "ئاتلاش"
   },
   tabbar: {
     home: "باش بەت",
@@ -116,7 +124,7 @@ module.exports = {
     visitorsJustNow: "ھازىر",
     visitorsHourAgo: "سائەت ئىلگىرى",
     visitorsVipTip: "VIP گە يۈكسىلىپ تولۇق ئۇچۇرنى كۆرۈڭ",
-    visitorsUpgradeVip: "VIP گە يۈكسىلىش",
+    visitorsUpgradeVip: "VIP",
     starredList: "يۇلتۇز قويغانلار",
     member: "ئەزالىق مەركىزى",
     settings: "تەڭشەكلەر",
@@ -125,7 +133,7 @@ module.exports = {
     vip: "VIP ئەزا",
     joinVip: "ئەزا بولۇپ كۆپ ئىمتىيازغا ئېرىشىڭ",
     free: "ئادەتتىكى ئىشلەتكۈچى",
-    confirm: "جەزملەش"
+    confirm: "جەزم"
   },
   profileEdit: {
     title: "ئۇچۇرنى تەھرىرلەش",
@@ -198,8 +206,8 @@ module.exports = {
     feedbackContent: "ئېلخەت: feedback@aiyuan.com\nتېلېفون: 400-123-4567"
   },
   common: {
-    confirm: "جەزملەش",
-    cancel: "بىكار قىلىش",
+    confirm: "جەزم",
+    cancel: "بىكار",
     loading: "يۈكلىنىۋاتىدۇ...",
     success: "مۇۋەپپەقىيەتلىك",
     error: "خاتالىق",

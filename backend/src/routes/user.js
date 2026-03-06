@@ -75,7 +75,7 @@ router.get('/profile', authenticate, async (req, res) => {
  */
 router.put('/profile', authenticate, async (req, res) => {
   try {
-    const { nickname, gender, language, cross_language_match } = req.body;
+    const { nickname, nickname_ug, gender, language, cross_language_match } = req.body;
     const updates = { updated_at: new Date().toISOString() };
     
     if (nickname !== undefined) {
@@ -83,6 +83,10 @@ router.put('/profile', authenticate, async (req, res) => {
         return errors.badRequest(res, '昵称长度应为2-20个字符');
       }
       updates.nickname = sanitize(nickname);
+    }
+    
+    if (nickname_ug !== undefined) {
+      updates.nickname_ug = sanitize(nickname_ug);
     }
     
     if (gender !== undefined) {
@@ -122,7 +126,7 @@ router.put('/profile/detail', authenticate, async (req, res) => {
   try {
     const {
       birthYear, height, weight, education, occupation,
-      income, city, hometown, introduction, requirements
+      income, city, city_ug, hometown, introduction, introduction_ug, requirements
     } = req.body;
     
     const updates = { updated_at: new Date().toISOString() };
@@ -146,8 +150,10 @@ router.put('/profile/detail', authenticate, async (req, res) => {
     if (occupation !== undefined) updates.occupation = sanitize(occupation);
     if (income !== undefined) updates.income = sanitize(income);
     if (city !== undefined) updates.city = sanitize(city);
+    if (city_ug !== undefined) updates.city_ug = sanitize(city_ug);
     if (hometown !== undefined) updates.hometown = sanitize(hometown);
     if (introduction !== undefined) updates.introduction = sanitize(introduction).slice(0, 500);
+    if (introduction_ug !== undefined) updates.introduction_ug = sanitize(introduction_ug).slice(0, 500);
     if (requirements !== undefined) updates.requirements = sanitize(requirements).slice(0, 500);
     
     // 检查是否存在资料记录

@@ -36,15 +36,19 @@ Page({
       years.push(String(y));
     }
     
-    // 城市选项
-    const cities = lang === 'ug' 
-      ? ['ئۈرۈمچى', 'بېيجىڭ', 'شاڭخەي', 'گۇاڭجۇ', 'شېنجېن', 'خەنجۇ', 'چېڭدۇ', 'ۋۇخان', 'شىئان', 'قەشقەر', 'خوتەن', 'ئاقسۇ', 'قۇمۇل', 'تۇرپان', 'قورلا', 'ئىلى', 'باشقا']
-      : ['北京', '上海', '广州', '深圳', '杭州', '成都', '武汉', '西安', '南京', '重庆', '天津', '苏州', '乌鲁木齐', '喀什', '和田', '阿克苏', '其他'];
+    // 城市中维映射表（索引对应）
+    const citiesZh = ['乌鲁木齐', '北京', '上海', '广州', '深圳', '杭州', '成都', '武汉', '西安', '喀什', '和田', '阿克苏', '哈密', '吐鲁番', '库尔勒', '伊犁', '其他'];
+    const citiesUg = ['ئۈرۈمچى', 'بېيجىڭ', 'شاڭخەي', 'گۇاڭجۇ', 'شېنجېن', 'خەنجۇ', 'چېڭدۇ', 'ۋۇخان', 'شىئان', 'قەشقەر', 'خوتەن', 'ئاقسۇ', 'قۇمۇل', 'تۇرپان', 'قورلا', 'ئىلى', 'باشقا'];
+    
+    const displayCities = lang === 'ug' ? citiesUg : citiesZh;
+    
+    this.cityMapZh = citiesZh;
+    this.cityMapUg = citiesUg;
     
     this.setData({
       isRTL: lang === 'ug',
       yearOptions: years,
-      cityOptions: cities,
+      cityOptions: displayCities,
       t: {
         title: i18n.t('register.title'),
         selectGender: i18n.t('register.selectGender'),
@@ -54,15 +58,14 @@ Page({
         nicknamePlaceholder: i18n.t('register.nicknamePlaceholder'),
         next: i18n.t('register.next'),
         complete: i18n.t('register.complete'),
-        // 基础资料
-        basicInfo: lang === 'ug' ? 'ئاساسىي ئۇچۇر' : '基础资料',
-        birthYear: lang === 'ug' ? 'تۇغۇلغان يىل' : '出生年份',
-        birthYearPlaceholder: lang === 'ug' ? 'تۇغۇلغان يىلنى تاللاڭ' : '请选择出生年份',
-        city: lang === 'ug' ? 'تۇرۇۋاتقان شەھەر' : '所在城市',
-        cityPlaceholder: lang === 'ug' ? 'شەھەرنى تاللاڭ' : '请选择所在城市',
-        introduction: lang === 'ug' ? 'ئۆزىنى تونۇشتۇرۇش' : '自我介绍',
-        introPlaceholder: lang === 'ug' ? 'ئۆزىڭىزنى قىسقىچە تونۇشتۇرۇڭ' : '简单介绍一下自己',
-        skip: lang === 'ug' ? 'ئاتلاش' : '跳过'
+        basicInfo: i18n.t('register.basicInfo'),
+        birthYear: i18n.t('register.birthYear'),
+        birthYearPlaceholder: i18n.t('register.birthYearPlaceholder'),
+        city: i18n.t('register.city'),
+        cityPlaceholder: i18n.t('register.cityPlaceholder'),
+        introduction: i18n.t('register.introduction'),
+        introPlaceholder: i18n.t('register.introPlaceholder'),
+        skip: i18n.t('register.skip')
       }
     });
   },
@@ -77,7 +80,7 @@ Page({
   nextStep() {
     if (!this.data.gender) {
       wx.showToast({ 
-        title: this.data.isRTL ? 'جىنسىڭىزنى تاللاڭ' : '请选择性别', 
+        title: i18n.t('register.selectGenderTip'), 
         icon: 'none' 
       });
       return;
@@ -90,7 +93,7 @@ Page({
     const { nickname } = this.data;
     if (!nickname || nickname.length < 2) {
       wx.showToast({ 
-        title: this.data.isRTL ? 'تەخەللۇس 2 ھەرپتىن كەم بولمىسۇن' : '昵称至少2个字符', 
+        title: i18n.t('register.nicknameTooShort'), 
         icon: 'none' 
       });
       return;
@@ -119,6 +122,9 @@ Page({
       cityIndex: index,
       city: this.data.cityOptions[index]
     });
+    // 记录双语城市值
+    this._cityZh = this.cityMapZh[index];
+    this._cityUg = this.cityMapUg[index];
   },
 
   // 输入自我介绍
@@ -139,7 +145,7 @@ Page({
     
     if (!nickname || nickname.length < 2) {
       wx.showToast({ 
-        title: this.data.isRTL ? 'تەخەللۇس 2 ھەرپتىن كەم بولمىسۇن' : '昵称至少2个字符', 
+        title: i18n.t('register.nicknameTooShort'), 
         icon: 'none' 
       });
       return;
@@ -148,15 +154,28 @@ Page({
     this.setData({ loading: true });
 
     try {
-      // 更新基本信息
-      await api.user.updateProfile({ nickname, gender });
+      // 更新基本信息（昵称同时存中文和维语）
+      const lang = app.globalData.language || 'zh';
+      const profileUpdate = { nickname, gender };
+      if (lang === 'ug') {
+        profileUpdate.nickname_ug = nickname;
+      }
+      await api.user.updateProfile(profileUpdate);
       
       // 如果填写了详细资料，也一并更新
       if (birthYear || city || introduction) {
         const profileData = {};
         if (birthYear) profileData.birth_year = parseInt(birthYear);
-        if (city) profileData.city = city;
-        if (introduction) profileData.introduction = introduction;
+        if (city) {
+          profileData.city = this._cityZh || city;
+          profileData.city_ug = this._cityUg || city;
+        }
+        if (introduction) {
+          profileData.introduction = introduction;
+          if (lang === 'ug') {
+            profileData.introduction_ug = introduction;
+          }
+        }
         
         await api.user.updateProfileDetail(profileData);
       }
@@ -173,7 +192,7 @@ Page({
       wx.setStorageSync('userInfo', userInfo);
       
       wx.showToast({ 
-        title: this.data.isRTL ? 'مۇۋەپپەقىيەتلىك' : '注册成功', 
+        title: i18n.t('register.success'), 
         icon: 'success' 
       });
       
@@ -183,7 +202,7 @@ Page({
     } catch (err) {
       console.error('完善资料失败:', err);
       wx.showToast({ 
-        title: this.data.isRTL ? 'مەغلۇپ بولدى' : '保存失败', 
+        title: i18n.t('register.failed'), 
         icon: 'none' 
       });
     } finally {
